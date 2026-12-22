@@ -1,5 +1,12 @@
 # Exact Bounded-Lipschitz Discrepancy and Spectral Resolution for Symmetric Power L-Function Zeros
 
+[![Preprint source](https://img.shields.io/badge/source-v1.0.0-blue)](paper/main.tex)
+[![Companion Monograph](https://img.shields.io/badge/companion-Spectral--Resolution--SIT-informational)](https://github.com/OmoriRay/Spectral-Resolution-SIT)
+
+> **Reading Guide (Companion Papers):**
+> - **This Repository (29 pages, zero SIT dependency):** Standalone harmonic-analysis and classical analytic number theory paper (assuming only GRH for $\mathrm{Sym}^m E$ and qualitative Sato-Tate for the arithmetic discrepancy, plus an explicit observation bound for arithmetic scan recovery). Download the compiled 29-page PDF from the [v1.0.0 Release](https://github.com/OmoriRay/Zero-Resolution-L-Functions/releases/tag/v1.0.0).
+> - **Full SIT Companion Monograph & Lean 4 Verification:** For the Synthetic Intersection Theory (SIT) verification of the observation bound, deeper arithmetic-bundle energy theory, and the **27 Mathlib4 real-analysis lemmas** (out of 83 audited Lean 4 theorems) supporting the cross-kernel, threshold, pair-tail, and phase identities, see **[OmoriRay/Spectral-Resolution-SIT](https://github.com/OmoriRay/Spectral-Resolution-SIT)**.
+
 Version 1.0.0, December 22, 2026
 
 The paper compares the zero measure with a continuous density and studies
