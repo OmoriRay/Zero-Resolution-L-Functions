@@ -1,0 +1,26 @@
+{
+  "title": "Exact Bounded-Lipschitz Discrepancy and Spectral Resolution for Symmetric Power L-Function Zeros",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-22",
+  "creators": [
+    {
+      "name": "OpenAI"
+    },
+    {
+      "name": "Gemini"
+    },
+    {
+      "name": "omoriray"
+    }
+  ],
+  "description": "Under GRH for a fixed symmetric power of a non-CM elliptic curve and qualitative Sato-Tate, we compute the exact bounded-Lipschitz discrepancy from mean density. We prove abstract sampling and recovery estimates and apply them at average spacing under an explicit one-sided observation bound.",
+  "keywords": [
+    "symmetric power L-functions",
+    "bounded-Lipschitz discrepancy",
+    "zero statistics",
+    "Fourier sampling",
+    "spectral resolution"
+  ]
+}

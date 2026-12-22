@@ -1,0 +1,2063 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,enumitem}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Exact Bounded-Lipschitz Discrepancy and Spectral Resolution for Symmetric Power L-Function Zeros},
+  pdfauthor={OpenAI, Gemini, and omoriray}}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Spec}{\mathcal D}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\dd}{\,d}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Fix}{Fix}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\sinc}{sinc}
+\setlength{\textwidth}{5.65in}
+\setlength{\textheight}{8.5in}
+\calclayout
+\setcounter{tocdepth}{1}
+\title[Discrepancy and spectral resolution]{Exact Bounded-Lipschitz Discrepancy
+and Spectral Resolution for Symmetric Power \(L\)-Function Zeros}
+\author{OpenAI}
+\author{Gemini}
+\author{omoriray}
+\date{December 22, 2026}
+\subjclass[2020]{Primary 11M41; Secondary 42A65, 11G05}
+\keywords{Symmetric powers, zero statistics, bounded-Lipschitz discrepancy, sampling}
+\begin{document}
+\begin{abstract}
+We determine the bounded-Lipschitz discrepancy of symmetric power
+zeros from their mean density under the generalized Riemann hypothesis
+and qualitative Sato--Tate. A test built from a prime sum attains
+the leading constant asymptotically. For general spectra we give
+sharp threshold errors and characterize recovery of squared
+multiplicities by local pair counts and a background term.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+How rapidly must a test vary to distinguish a zero measure from
+its continuous mean? How long a Fourier observation suffices to
+recover the same measure? We compare both errors on one test class.
+Put \(K_T=[-T,T]\), \(\Lambda_T=\log(2+T)\), and let
+\(\mathcal B_B(T)\) consist of complex functions supported in \(K_T\)
+with supremum norm at most one and global Lipschitz constant at most
+\(B\ge1\). Write \(\|\xi\|_{B,T}=\sup_{\phi\in\mathcal B_B(T)}|\xi(\phi)|\).
+
+For a non-CM elliptic curve \(E/\Q\), fix \(m\ge1\), \(d_m=m+1\).
+Use distinct signed ordinates \(u\) of the completed unitary
+\(L(s,\Sym^m E)\), with multiplicities \(r_u\). Write
+\[
+ \mu_j=\sum_u r_u^j\delta_u,\quad U_T=\{u:|u|\le T+1\},\quad
+ W_j=\sum_{u\in U_T}r_u^j,\quad
+ d\nu(t)=\frac{d_m}{2\pi}\log(2+|t|)\dd t .
+\]
+\begin{theorem}[Exact discrepancy]\label{thm:main}
+Assume GRH for this symmetric power and qualitative Sato--Tate for
+\(E\). As \(T\to\infty\), for \(1\le B=o(\Lambda_T)\),
+\[
+ D_\nu(B,T):=\frac{\|\mu_1-\nu\|_{B,T}}{W_1}
+ \sim\frac{2}{d_m\sqrt\pi}\frac{B}{\Lambda_T}
+                   \sqrt{\log(\Lambda_T/B)} .
+\]
+For general \(B\ge1\), convergence to zero holds exactly when
+\(B=o(\Lambda_T)\).
+\end{theorem}
+
+\begingroup
+\setlength{\emergencystretch}{4em}
+For any locally finite spectrum with
+\(\sum r_u/(1+u^2)<\infty\), let \(M_L(t)=\sum_u r_u\sinc^2(L(t-u)/2)\),
+where \(\sinc x=\sin(x)/x\) by continuous extension.
+Write \(N_L\) for the sum over \(U_T\) and \(R_L=M_L-N_L\).
+In the abstract setting the weights are positive real numbers.
+\par\endgroup
+\newpage
+For a Borel observation \(X\), compare the two estimators via
+\[
+ D_1(X,\epsilon)=\frac{\|a_1L(X-\epsilon)_+\,dt-\mu_1\|_{B,T}}{W_1},
+ \qquad
+ D_2(X)=\frac{\|a_2LX^2\,dt-\mu_2\|_{B,T}}{W_2},
+\]
+where \(a_1=1/(2\pi)\), \(a_2=3/(4\pi)\). Set
+\(\Omega(b)=\min(1,b\log(2+1/b))\) and
+\(P_R=\sum_{u,v\in U_T,\,0<L|u-v|\le R}r_ur_v\).
+The spectrum in the next theorem may vary.
+
+\begin{theorem}[Abstract resolution]\label{thm:abstract}
+Let \(L\to\infty,\ T\ge3,\ W_2>0\).
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item Suppose \(r_u\ge1,\ 1\le S=o(L)\),
+\(L\int_{K_T}R_L=o(W_1\sqrt{S/L})\).
+Assume half or more of \(W_1\) lies at
+\(|u|\le T-2\) with total weight in radius \(1/S\) bounded by a
+fixed constant. For \(c>0\) fixed and \(\epsilon\ge cS/L\),
+\[
+ \sup_{M_L\le X\le M_L+cS/L}D_1(X,\epsilon)
+ \asymp\min(1,\sqrt\epsilon)+\Omega(B/L).
+\]
+For \(cS/L\le\epsilon=o(1)\), each admissible scan has
+\(D_1\to0\) exactly when \(B=o(L)\).
+\item Suppose \((\sum_{u\in U_T,\,|u|>T-2}r_u)^2=o(W_2)\).
+For Borel \(X\ge N_L\) in \(L^2(K_T)\), \(D_2(X)\to0\) exactly when
+\(B=o(L)\), \(P_R=o(W_2)\) for every fixed \(R>0\), and
+\[
+ \beta_B(X)=\frac{a_2L}{W_2}\int_{K_T}
+ \min(1,B(T-|t|))(X^2-N_L^2)\dd t\to0 .
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Arithmetic resolution]\label{thm:obs}
+Under the hypotheses of Theorem~\ref{thm:main} let \(T,L\to\infty\).
+Take all Borel scans satisfying, for fixed \(C>0\),
+\begin{equation}\label{eq:observation}
+ 0\le X_L(\tau)-M_L(\tau)\le C\log(2+|\tau|)/L\qquad(\tau\in\R).
+\end{equation}
+If \(\Lambda_T=o(L)\), the estimate in
+Theorem~\ref{thm:abstract}(i) holds with
+\(S=\Lambda_T,\ c=C\). For \(C\Lambda_T/L\le\epsilon=o(1)\)
+each scan recovers \(\mu_1\) exactly when \(B=o(L)\).
+For any nonempty subfamily, uniform squared recovery is equivalent
+to \(B=o(L)\) and \(P_R=o(W_2)\) for every fixed \(R>0\).
+The pair condition alone forces \(\Lambda_T=o(L)\).
+\end{theorem}
+
+\subsection*{Comparison with mesoscopic zero statistics and pair correlation}
+Selberg's work on fluctuations of the zeta function \cite{Sel}
+provides a classical starting point. In the mesoscopic central limit
+theorems of Rodgers \cite{Rod} and Bourgade--Kuan \cite{BK}, one
+prescribes a test profile and studies fluctuations as the height
+varies. The profile and its regularity enter the variance.
+Here the output is a deterministic norm over the entire ball
+\(\mathcal B_B(T)\). Even the test attaining the leading constant
+depends on the prime coefficients. A Gaussian limit for one
+prescribed statistic would leave the amplitude constraint unresolved.
+
+The proof first integrates the high frequencies of the explicit
+formula. This reduces the upper bound to the first absolute moment
+of a short prime sum. For the reverse bound we would like to take
+its sign as a derivative, up to scale. The primitive could then
+exceed the permitted height. Two independent shifts in a cell of
+length \(1/B\) control the mean sign there. Subtracting this mean
+and rescaling makes the primitive return to zero at each cell
+boundary with negligible total loss.
+
+Montgomery's pair statistic \cite{Mon} and the higher correlations
+of Rudnick--Sarnak \cite{RS} probe differences in units of mean
+spacing. The matrix and monodromy framework of Katz--Sarnak
+\cite{KS} supplies a broader context for spectral statistics.
+Here \(L\) is independently adjustable. The squared estimator
+compares weighted distinct pairs in radius \(R/L\) to the diagonal
+mass, counting a multiple zero as one center. Positivity of the
+overlap of two peaks makes this a necessary condition even for a
+single observation. We assume no limiting law of spacings.
+
+At \(B\asymp\Lambda_T\) the continuous approximation already has
+positive error, whereas the thresholded scan still succeeds if
+\(\Lambda_T=o(L)\). The sampling problem in Section~\ref{sec:gap}
+explains a related obstruction at fixed length. Prescribing finitely
+many Fourier values leaves a positive cost on the remaining samples.
+Long windows can reduce this cost arbitrarily. Section~\ref{sec:recovery}
+then quantifies how the same windows resolve a measure.
+
+\begin{remark}[Companion construction]
+The companion monograph \cite{OGO} verifies \eqref{eq:observation}
+for rectangular dual-phase observations within Synthetic Intersection
+Theory under its own hypotheses. Its repository
+\href{https://github.com/OmoriRay/Spectral-Resolution-SIT}{\texttt{Spectral-Resolution-SIT}}
+also contains the \texttt{lean-analysis/} directory discussed below.
+Only the displayed observation inequality enters our application.
+\end{remark}
+
+\subsection*{Methodology and AI Assistance Disclosure}
+The argument combines deterministic Fourier estimates with a moment
+calculation in which the height and two offsets are sampled uniformly.
+The finite quadrature in Section~\ref{sec:recovery} illustrates the
+normalizations. No numerical extrapolation is used in the proofs.
+\subsection*{AI Declaration}
+The human project lead selected the spectral minimization and
+recovery questions and directed the project. In the source project,
+OpenAI's \texttt{gpt-6.3-astra} via Codex CLI contributed to
+formulating results, deriving proofs, drafting the manuscript,
+internal adversarial review and Lean formalization. Google Gemini
+(Gemini Neon via Antigravity) assisted with coordination, literature
+checks, build review and releases. OpenAI Codex (GPT-6) adapted
+the proofs for this paper, drafted the exposition and the explicit
+formula argument, checked references and performed static source
+checks. These internal checks provide no independent peer review.
+Responsibility for verifying the arguments, sources and attribution
+before submission rests with the human authors.
+
+\subsubsection*{Scope of verification}
+The companion project reports 27 Lean~4 real-analysis lemmas
+verified with Mathlib4. Its audit covers the two-sided cross-kernel
+bounds, positive-part scan sandwich, cell-mass shift, pair-tail
+bound, equivalence with all fixed radii, sinc estimates, dual-phase
+and centered single-phase identities, varying-power limits and
+Cauchy--Schwarz estimates. The discrepancy asymptotic and the
+complete recovery theorems are mathematical proofs in this paper
+and lie outside that formal verification.
+
+\tableofcontents
+\subsection*{Notation table}
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}ll@{}}
+\hline
+Symbol & Meaning\\ \hline
+\(D_{\mathrm{supp}}, L\) & Support diameter bound and observation length\\
+\(\widehat f(u)\) & \(\int_\R f(t)e^{-iut}\dd t\)\\
+\(K_T,U_T\) & Test band and centers in its unit enlargement\\
+\(B,S,\Lambda_T\) & Lipschitz radius, local scale parameter, \(\log(2+T)\)\\
+\(r_u,\mu_j,W_j\) & Weight, measure with weights \(r_u^j\), mass on \(U_T\)\\
+\(\nu,D_\nu\) & Continuous mean measure and normalized discrepancy\\
+\(M_L,N_L,R_L\) & Full scan, nearby peaks and remaining tail\\
+\(X_L,\epsilon\) & Observation and threshold\\
+\(D_1,D_2\) & Normalized first and second recovery errors\\
+\(P_R,\mathcal C_{L,T}\) & Ordered close pairs and weighted pair sum\\
+\(\beta_B,E_\partial\) & Squared background error and edge mass squared\\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Sampling, support gaps and non-attainment}\label{sec:gap}
+\subsection{Spectral data and interpolation}
+
+Let \(m\) run through positive integers, or a subset of them.
+In each block take a positive integer \(d_m\), coordinates
+\(1\le k\le d_m^2\), and a locally finite symmetric set
+\(Z_m\subset\R\) with positive integer weights \(r_m(-u)=r_m(u)\),
+extended by zero off \(Z_m\). Count the origin once. A single
+spectrum \((Z,r)\) is the one-block case. Use
+\(\widehat a(u)=\int a(t)e^{-iut}\dd t\) and
+\(\sinc x=\sin(x)/x\), with \(\sinc 0=1\).
+We separate two conditions, each imposed only where used.
+\begin{description}[leftmargin=3em,style=nextline]
+\item[\textup{(T)}] The tail sum
+\(\sum_{u\in Z_m}r_m(u)/(1+u^2)\) is finite.
+In particular this holds for logarithmic counting density
+\begin{equation}\label{eq:abstractgrowth}
+ \sum_{\substack{u\in Z_m\\|u|\le R}}r_m(u)
+       \ll_m(1+R)\log(2+R).
+\end{equation}
+\item[\textup{(D)}] For each \(\eta>0\), every \((x,x+\eta)\)
+meets \(Z_m\) once \(|x|\) is sufficiently large.
+\end{description}
+A dyadic sum proves (T) from \eqref{eq:abstractgrowth}. More generally
+one may use subexponential counting with (T) imposed explicitly.
+Subexponential growth alone allows weights \(2^{\lfloor\sqrt n\rfloor}\)
+at \(\pm n\), which violate (T). Even logarithmic upper density
+alone cannot ensure (D), as the integer lattice illustrates.
+
+A profile \(P\) has a bounded time support \(\supp_t P\)
+and real \(L^2\) coordinates \(a^P_{mk}\) supported there.
+Write \(z^P_{mk,u}=\widehat{a^P_{mk}}(u)\). A class of admissible
+profiles contains zero with zero energy. We allow the following
+axioms on a nonnegative finite energy \(E(P,s)\), \(s>0\).
+
+\smallskip
+\noindent\textbf{(L) Spectral lower bound.}
+For every admissible profile and all \(s>0\),
+\begin{equation}\label{eq:axiomlower}
+ E(P,s)\ge\Spec(P):=\sum_m\frac1{2d_m}
+        \sum_{k=1}^{d_m^2}\sum_{u\in Z_m}r_m(u)|z^P_{mk,u}|^2 .
+\end{equation}
+
+Fix any finite set \(F\) of pairs \((m,u)\), closed under reflection
+in \(u\), with \(F_m=\{u:(m,u)\in F\}\) and
+\(J_m\subseteq\{1,\ldots,d_m^2\}\).
+Put \(J_m=\varnothing\) when \(F_m=\varnothing\), and write
+\[
+ \mathcal I=\{(m,k,u):u\in F_m,\ k\in J_m\},\qquad
+ \|c\|_2^2=\sum_{(m,k,u)\in\mathcal I}|c_{mk,u}|^2 .
+\]
+For prescribed complex data \(c=(c_{mk,u})\) on \(\mathcal I\),
+write \(\mathcal F(c)\) for the admissible profiles with
+\(z^P_{mk,u}=c_{mk,u}\) on \(\mathcal I\) and put
+\[
+ D(c)=\sum_{(m,k,u)\in\mathcal I}\frac{r_m(u)}{2d_m}|c_{mk,u}|^2.
+\]
+Unless testing feasibility assume \(c_{mk,-u}=\overline{c_{mk,u}}\).
+Under (L) every feasible \(P\) has two nonnegative errors,
+\begin{equation}\label{eq:split}
+ \begin{aligned}
+ E(P,s)-D(c)&=\mathcal R_E(P,s)+\mathcal R_Z(P),\\
+ \mathcal R_E(P,s)&=E(P,s)-\Spec(P),\\
+ \mathcal R_Z(P)&=\Spec(P)-D(c).
+ \end{aligned}
+\end{equation}
+
+\smallskip
+\noindent\textbf{(W) Trial waves.}
+For every fixed selection and bounded conjugate symmetric coefficients
+\(\beta\) on \(\mathcal I\), possibly varying with \(L\), there are
+admissible profiles supported in \([0,L]\) for all sufficiently
+large real \(L\), with all unused coordinates zero and
+\begin{equation}\label{eq:trialaxiom}
+ \begin{aligned}
+ a^P_{mk}(t)&=L^{-1}\omega(t/L)\sum_{u\in F_m}\beta_{mk,u}e^{iut},\\
+ \sup_{s>0}E(P,s)&\le D(\beta)+O(L^{-1}).
+ \end{aligned}
+\end{equation}
+The error and length threshold may depend on the selection, the
+window and the coefficient bound. We specify the window when invoking
+(W). Only \(\omega_\square=\ind_{(0,1)}\) is needed for the infimum.
+Smooth interpolation uses a real \(\psi\in C_c^\infty((0,1))\) of
+integral one, extended by zero. All purely spectral assertions refer
+also to the coordinate arrays alone, without an energy or (W).
+The canonical example takes all finite-energy coordinate arrays
+with bounded time support and \(E(P,s)=\Spec(P)\). Under (T),
+(W) then follows directly for either window. Indeed at selected
+frequencies the diagonal window transform is one and all other
+entries are \(O_F(L^{-1})\). Outside the selection the squared
+tail is \(O_F(L^{-2})\) by the summation in
+\eqref{eq:tails}--\eqref{eq:dom}, which uses only bounded
+coefficients. Thus the sampling and interpolation conclusions
+apply to the spectral functional itself without an external model.
+
+The independent scan axiom (Obs) is given in Section~\ref{sec:recovery}.
+
+\begin{theorem}[Sampling, strict gap and non-attainment]\label{thm:gap}
+Under (D), in each observed block the sampling inequality
+\eqref{eq:sampling} holds after arbitrary finite deletions, with a
+constant uniform for bounded deletion count. Under (L), for every
+\(D_{\mathrm{supp}}>0\) and nonempty \(F\) this gives
+\begin{equation}\label{eq:abstractgap}
+ E(P,s)-D(c)\ge\mathcal R_Z(P)\ge\kappa_{D_{\mathrm{supp}},F}\|c\|_2^2
+ \qquad(\diam(\supp_t P)\le D_{\mathrm{supp}})
+\end{equation}
+on \(\mathcal F(c)\), with \(\kappa_{D_{\mathrm{supp}},F}>0\) independent of
+the locations of the targets for fixed blocks and cardinalities.
+Under (L) and rectangular (W), conjugate symmetry is necessary
+and sufficient for feasibility and
+\begin{equation}\label{eq:abstractvar}
+ \inf_{\mathcal F(c)}\Spec(P)=\inf_{\mathcal F(c)}E(P,s)
+ =\inf_{\mathcal F(c)}\sup_{t>0}E(P,t)=D(c)\qquad(s>0).
+\end{equation}
+With (D) as well, for nonzero data none of these infima is attained.
+Every minimizing sequence escapes every fixed diameter bound.
+\end{theorem}
+
+\subsection{Sampling after finitely many deletions}
+The following statement is purely analytic. Its hypothesis concerns
+distinct points and imposes no separation on the full set.
+
+\begin{lemma}\label{lem:sampling}
+Let \(\Lambda\subset\R\) be locally finite. For every \(\eta>0\)
+suppose \((x,x+\eta)\) meets \(\Lambda\) for all sufficiently large
+\(|x|\). Given \(D_{\mathrm{supp}}>0\) and an integer \(N\ge0\), there exists
+\(\lambda(\Lambda,D_{\mathrm{supp}},N)>0\) such that
+\begin{equation}\label{eq:sampling}
+ \sum_{v\in\Lambda\setminus \mathcal E}|\widehat a(v)|^2
+       \ge\lambda(\Lambda,D_{\mathrm{supp}},N)\|a\|_2^2
+\end{equation}
+for every \(\mathcal E\subset\R\) of cardinality at most \(N\) and every
+complex \(a\in L^2(\R)\) essentially supported in an interval of
+length \(D_{\mathrm{supp}}\). The sum may be infinite.
+\end{lemma}
+
+\begin{proof}[First proof, by Beurling's sampling theorem]
+Put \(q=N+1\) and choose \(b>0\) with \(1/(qb)>D_{\mathrm{supp}}/(2\pi)\).
+For every \(|j|\ge j_0\) choose \(v_j\in\Lambda\) within \(b/4\)
+of \(jb\). The points are separated by at least \(b/2\).
+Partition them by \(j\bmod q\) into \(q\) disjoint sets
+\(\Lambda_\ell\). Each has lower Beurling density
+\[
+ D^-(\Lambda_\ell)=\liminf_{R\to\infty}\inf_x
+ \frac{\#(\Lambda_\ell\cap[x-R,x+R])}{2R}=\frac1{qb}.
+\]
+Indeed, moving both ends inward or outward by \(b/4\) bounds the
+count by lattice counts of step \(qb\), up to the fixed central
+omissions. Thus the error in \(2R/(qb)\) is uniformly bounded.
+
+Let \(t_*\) be the midpoint of the supporting interval.
+Center the support by \(a_0(t)=a(t+t_*)\), changing the transform
+by the factor \(e^{iut_*}\). Set \(f(x)=\widehat a_0(2\pi x/D_{\mathrm{supp}})\).
+For the transform \(\mathcal F_{2\pi}\) with kernel \(e^{-2\pi ix\xi}\),
+Fourier inversion and Plancherel give
+\[
+ \mathcal F_{2\pi}f(\xi)=D_{\mathrm{supp}} a_0(-D_{\mathrm{supp}}\xi),\qquad
+ \|f\|_2^2=\frac{D_{\mathrm{supp}}}{2\pi}\|\widehat a_0\|_2^2=D_{\mathrm{supp}}\|a\|_2^2.
+\]
+Thus \(f\) is continuous with Fourier support in \([-1/2,1/2]\).
+Each \(\Gamma_\ell=(D_{\mathrm{supp}}/(2\pi))\Lambda_\ell\) is separated with
+density \(2\pi/(D_{\mathrm{supp}}qb)>1\). Beurling's theorem \cite{Beu,BeuI},
+in the normalization of \cite[Theorem~1.1(a)]{GRS}, gives
+\(\sum_{x\in\Gamma_\ell}|f(x)|^2\ge C_\ell\|f\|_2^2\)
+with \(C_\ell>0\). At least one entire group survives deletion.
+Choosing \(\lambda=D_{\mathrm{supp}}\min_\ell C_\ell\) proves the required uniformity.
+\end{proof}
+
+\begin{proof}[Second proof, without a sampling theorem]
+This proof is self-contained with respect to sampling theory.
+It uses weak sequential compactness in Hilbert space, Jensen's
+formula, Plancherel and dominated convergence. It requires neither
+a Paley--Wiener converse nor a separate Bernstein inequality.
+
+Translate to \([-D_{\mathrm{supp}}/2,D_{\mathrm{supp}}/2]\) as before. If \eqref{eq:sampling}
+fails, choose unit vectors \(a_j\) and sets \(|\mathcal E_j|\le N\) such
+that the surviving sample sums for \(f_j=\widehat a_j\) tend to
+zero. Pass to a weakly convergent subsequence with limit \(a\).
+By a diagonal extraction on the countable set \(\Lambda\), each
+deletion indicator is eventually constant. At most \(N\) points
+are eventually deleted, since any \(N+1\) would eventually be
+deleted simultaneously. Point evaluation of the transform is a
+bounded linear functional on this time interval. Hence \(f_j\)
+converges pointwise to \(\widehat a\), which vanishes at all
+surviving points.
+
+If \(\widehat a\) is nonzero, center a disk at a point where it
+does not vanish. Its entire extension satisfies
+\(|\widehat a(z)|\le\|a\|_1 e^{D_{\mathrm{supp}}|\Im z|/2}\). Choose an outer radius
+\(R'\in(2R,3R)\) whose circle contains no zeros. By Jensen's formula
+each zero within radius \(R\) contributes at least \(\log 2\), so
+there are \(O_a(1+R)\) such zeros. For large \(R\) the disk contains
+\([-R/2,R/2]\). Packing disjoint open intervals of length \(\eta\)
+in this segment gives at least \(R/\eta-O_{\eta,\Lambda,N}(1)\)
+distinct zeros, after discarding the central region and deletions.
+Choosing \(\eta\) sufficiently small yields a contradiction.
+Thus \(\widehat a=0\).
+
+To rule out escape of the Fourier mass, choose \(\delta>0\) with
+\(2\delta^2(D_{\mathrm{supp}}/2)^2<1\). Partition the line into intervals of length
+\(\delta\), ignoring endpoints. Outside finitely many central cells,
+each cell \(J\) contains \(N+1\) preselected points, one in each
+equal open subinterval. Choose a survivor \(v_{J,j}\) in each such
+cell. The fundamental theorem of calculus and Cauchy--Schwarz give
+\[
+ \int_J |f_j|^2\le 2\delta|f_j(v_{J,j})|^2
+                        +2\delta^2\int_J |f'_j|^2 .
+\]
+The central integral tends to zero since \(|f_j|\le\sqrt{D_{\mathrm{supp}}}\).
+Sum over the remaining cells and use
+\(\|f_j'\|_2^2=2\pi\|ta_j\|_2^2\le(D_{\mathrm{supp}}/2)^2\|f_j\|_2^2\).
+This gives \(2\pi=\|f_j\|_2^2\le o(1)+2\delta^2(D_{\mathrm{supp}}/2)^2\,2\pi\),
+a contradiction.
+\end{proof}
+
+\begin{remark}
+At critical density, \(\Lambda=\mathbb Z\), \(D_{\mathrm{supp}}=2\pi\) and
+\(a=\ind_{(0,2\pi)}\) give zero surviving samples after deleting zero.
+This lattice fails (D). Even for \(Z_m\) the number of
+deletions must be bounded. For a nonzero smooth function supported in
+\((-D_{\mathrm{supp}}/2,D_{\mathrm{supp}}/2)\), rapid decay and (T) make the weighted
+sample sum finite. Deleting \(Z_m\cap[-T,T]\) makes the remainder
+tend to zero.
+\end{remark}
+
+\subsection{The sharp value of the infimum}
+Reality forces the conjugacy conditions. Empty or zero data use
+the zero profile. For nonzero conjugate symmetric data, extend by
+zero on unused coordinates and apply rectangular (W) as follows.
+On \(I=(0,L)\), let the rows and columns of \(G^{(m)}\) be indexed
+by \(F_m\) and set
+\begin{equation}\label{eq:gram}
+ G^{(m)}_{uv}=\frac1L\int_0^L e^{i(v-u)t}\dd t
+ =\begin{cases}
+ 1 & u=v,\\
+ \dfrac{e^{i(v-u)L}-1}{i(v-u)L} & u\ne v .
+ \end{cases}
+\end{equation}
+This is the Gram matrix of the normalized exponentials. Write
+\[
+ C_F=\max_{(m,u)\in F}\sum_{\substack{v\in F_m\\v\ne u}}
+           \frac{2}{|v-u|}.
+\]
+In the maximum absolute row-sum norm,
+\(\|G^{(m)}-\mathrm{Id}\|_\infty\le C_F/L\).
+For \(L\ge\max(1,2C_F)\) the Neumann series gives
+\[
+ \|(G^{(m)})^{-1}\|_\infty\le2,\qquad
+ \|(G^{(m)})^{-1}-\mathrm{Id}\|_\infty\le 2C_F/L .
+\]
+
+On \(\C^{F_m}\) define the antilinear involution
+\((Jx)_u=\overline{x_{-u}}\). Since
+\(G^{(m)}_{-u,-v}=\overline{G^{(m)}_{uv}}\), reindexing \(v\)
+by \(-v\) gives \(G^{(m)}J=JG^{(m)}\). Its inverse commutes
+with \(J\) as well. Both maps therefore preserve the real subspace
+\(\Fix(J)\), and their restrictions are mutual inverses there.
+For each \(m,k\), solve
+\begin{equation}\label{eq:solve}
+ \beta_{mk,\cdot}=(G^{(m)})^{-1}c_{mk,\cdot}
+                 =c_{mk,\cdot}+O_{F,c}(L^{-1})\quad\text{in }\Fix(J).
+\end{equation}
+For \(L\) also above the threshold in (W), the resulting observation
+at \(u\in F_m\) is
+\[
+ \frac1L\sum_{v\in F_m}\beta_{mk,v}\int_0^L e^{i(v-u)t}\dd t
+       =(G^{(m)}\beta_{mk,\cdot})_u=c_{mk,u}.
+\]
+In particular no unused coordinate is introduced. By finite summation
+\(D(\beta)=D(c)+O_{F,c}(L^{-1})\). Thus (W) squeezes all three
+infima in \eqref{eq:abstractvar} between the lower bound \(D(c)\)
+from (L) and \(D(c)+O(L^{-1})\) for arbitrarily large \(L\).
+
+\subsection{The gap and its consequences}
+\begin{proof}[Proof of the bound in Theorem~\ref{thm:gap}]
+For a time projection \(a\) put
+\[
+ Q_m(a)=(2d_m)^{-1}\sum_{v\in Z_m}r_m(v)|\widehat a(v)|^2.
+\]
+By (L), the convergent remainder in
+\eqref{eq:split} is exactly
+\begin{equation}\label{eq:residual}
+ \begin{aligned}
+ \mathcal R_Z(P)
+ &=\sum_{m\ge1}\frac1{2d_m}\sum_{k\in J_m}
+      \sum_{v\in Z_m\setminus F_m}r_m(v)|z^P_{mk,v}|^2\\
+ &\quad+\sum_{m\ge1}\sum_{k\notin J_m}Q_m(a^P_{mk}).
+ \end{aligned}
+\end{equation}
+The complement is within each block. Unprescribed coordinates
+can contribute even at prescribed frequencies. Observations outside
+the spectrum cost zero in \(D(c)\).
+
+Set \(n_m=|F_m|\) and
+\(\alpha_m=\lambda(Z_m,D_{\mathrm{supp}},n_m)/(2d_m)\). Each projection is supported
+in an interval of length \(D_{\mathrm{supp}}\). Condition (D) and Lemma~\ref{lem:sampling} with \(\mathcal E=F_m\) and \(r_m(v)\ge1\) on
+\(Z_m\) give
+\[
+ \begin{aligned}
+ \mathcal R_Z(P)&\ge\sum_{m:n_m>0}\alpha_m
+                       \sum_{k\in J_m}\|a^P_{mk}\|_2^2\\
+ &\ge\sum_{m:n_m>0}\frac{\alpha_m}{D_{\mathrm{supp}} n_m}
+                \sum_{k\in J_m}\sum_{u\in F_m}|c_{mk,u}|^2 .
+ \end{aligned}
+\]
+Indeed \(|c_{mk,u}|^2\le D_{\mathrm{supp}}\|a^P_{mk}\|_2^2\) at each prescribed
+frequency by Cauchy--Schwarz. Take
+\(\kappa_{D_{\mathrm{supp}},F}=\min_{m:n_m>0}\alpha_m/(D_{\mathrm{supp}} n_m)\).
+Only the projections were translated in the sampling proof.
+\end{proof}
+
+For the next three corollaries assume (D), (L) and rectangular (W).
+
+\begin{corollary}[Non-attainment]\label{cor:nonattain}
+For \(c\ne0\), no compactly supported feasible profile minimizes
+any of the three functionals in \eqref{eq:abstractvar}.
+All three infima equal \(D(c)\).
+\end{corollary}
+\begin{proof}
+For any single \(P\) choose a positive finite diameter bound in
+\eqref{eq:abstractgap}. Then \(\inf_{s>0}E(P,s)\ge\Spec(P)>D(c)\).
+The trial waves above approach \(D(c)\) simultaneously.
+\end{proof}
+
+\begin{corollary}[Divergence of support diameters]\label{cor:escape}
+Let \(c\ne0\) and \(P_j\in\mathcal F(c)\). If \(E(P_j,s_j)\),
+\(\sup_{s>0}E(P_j,s)\), or \(\Spec(P_j)\) tends to \(D(c)\), with
+arbitrary \(s_j>0\), then \(\diam(\supp_t P_j)\to\infty\).
+The essential support diameter of every projection with at least
+one nonzero prescribed coefficient also tends to infinity.
+\end{corollary}
+\begin{proof}
+In each case \(\mathcal R_Z(P_j)\to0\), excluding any subsequence
+of bounded diameter by \eqref{eq:abstractgap}. If just one such projection
+had diameter bounded by \(D_{\mathrm{supp}}\) on a subsequence, its term alone in
+\eqref{eq:residual} would give the positive lower bound
+\(\alpha_m|c_{mk,u}|^2/D_{\mathrm{supp}}\). This argument concerns diameter only.
+\end{proof}
+
+\begin{corollary}[Data off the spectrum]\label{cor:off}
+Suppose \(c\ne0\) and every nonzero \(c_{mk,u}\) has \(u\notin Z_m\).
+The infima are zero, yet
+\[
+ \forall P\in\mathcal F(c)\quad\exists\varepsilon_P>0\quad
+ \forall s>0\qquad E(P,s)\ge\varepsilon_P .
+\]
+\end{corollary}
+\begin{proof}
+Here \(D(c)=0\). Take \(\varepsilon_P=\kappa_{D_{\mathrm{supp}}(P),F}\|c\|_2^2\)
+for any positive \(D_{\mathrm{supp}}(P)\ge\diam(\supp_t P)\) in \eqref{eq:abstractgap}.
+Equation~\eqref{eq:abstractvar} excludes a common positive bound over \(P\).
+\end{proof}
+
+These corollaries complete Theorem~\ref{thm:gap}. They hold
+in any subclass providing the same trials. For zero or empty
+data the zero profile attains zero, with no uniqueness assertion.
+
+\subsection{Exact windows and separation of the two errors}
+
+\begin{theorem}[Separation of spectral errors]\label{thm:windows}
+Assume (T) in the observed blocks. For any fixed conjugate symmetric
+data and either window of (W), exact coordinate interpolation is
+possible for all sufficiently large \(L\). For the interpolants below,
+\begin{equation}\label{eq:abstractrates}
+ \begin{aligned}
+ 0\le\mathcal R_Z(P_L^{(\omega_\square)})&\ll L^{-2},\\
+ 0\le\mathcal R_Z(P_L^{(\psi)})&\ll_N L^{-N}\qquad(N\ge1).
+ \end{aligned}
+\end{equation}
+If one nonzero coordinate has \(Z_m\setminus F_m\ne\varnothing\),
+in particular for nonzero data under (D), then for
+\(P_L=P_L^{(\omega_\square)}\)
+\begin{equation}\label{eq:oscillation}
+ 0=\liminf_{L\to\infty} L^2\mathcal R_Z(P_L)
+ <\limsup_{L\to\infty} L^2\mathcal R_Z(P_L)<\infty .
+\end{equation}
+Under (L) and (W) for the respective window, the corresponding
+trials have \(0\le E(P_L^{(\omega)},s)-D(c)\ll L^{-1}\)
+uniformly in \(s>0\).
+\end{theorem}
+
+\subsection{Exact interpolation}
+We now prove Theorem~\ref{thm:windows}. Take \(P=0\) for empty or
+zero data. Otherwise let \(\omega=\omega_\square\) or \(\psi\) as in the
+theorem. For \(u,v\in F_m\) put
+\[
+ W_\omega(y)=\int_0^1\omega(x)e^{-iyx}\dd x,\qquad
+ G^{(m,\omega)}_{uv}=W_\omega(L(u-v)).
+\]
+For the rectangle this is \eqref{eq:gram}, with
+\(W_{\omega_\square}(y)=e^{-iy/2}\sinc(y/2)\).
+For \(y\ne0\) and positive integers \(q\),
+\[
+ |W_{\omega_\square}(y)|\le2/|y|,\qquad
+ |W_\psi(y)|\le\|\psi^{(q)}\|_1|y|^{-q}
+\]
+by integration by parts without endpoint terms. The diagonal entries
+are one. In the maximum absolute row-sum norm the distance from the
+identity is \(O_F(L^{-1})\) for the rectangle and
+\(O_{F,\psi,q}(L^{-q})\) for the smooth window. Choose a single
+length threshold using \(q=1\) so these distances are at most \(1/2\).
+Write \(G=G^{(m,\omega)}\) locally and set
+\(\beta_{mk,\cdot}=G^{-1}c_{mk,\cdot}\). The Neumann series gives
+\[
+ \begin{aligned}
+ \|G^{-1}\|_\infty&\le2,\\
+ \|\beta_{mk,\cdot}-c_{mk,\cdot}\|_\infty
+ &\le2\|G-\mathrm{Id}\|_\infty\|c\|_\infty .
+ \end{aligned}
+\]
+Here \(\|c\|_\infty\) is the largest absolute datum. Real windows
+give \(G_{-u,-v}=\overline{G_{uv}}\), so the involution argument
+following \eqref{eq:gram} applies. Invertibility for sign-changing
+windows follows from the norm estimate alone.
+Put \(M=2\|c\|_\infty\). The coordinates of \eqref{eq:trialaxiom}
+with these coefficients give, for \(k\in J_m\) and all \(v\in\R\),
+\begin{equation}\label{eq:interpolated}
+ z^{P_L^{(\omega)}}_{mk,v}
+      =\sum_{u\in F_m}\beta_{mk,u}W_\omega(L(v-u)).
+\end{equation}
+This equals \(c_{mk,v}\) on \(F_m\). Unused coordinates vanish
+identically. As in \eqref{eq:solve}, \(D(\beta)=D(c)+O(L^{-1})\),
+giving the energy assertion by (L) and (W).
+
+\subsection{Spectral tails}
+For fixed \(u\in F_m\) and \(p\ge2\), (T) implies
+\begin{equation}\label{eq:tails}
+ \sum_{v\in Z_m\setminus F_m}\frac{r_m(v)}{|v-u|^p}<\infty
+\end{equation}
+by local finiteness and comparison at infinity. Under
+\eqref{eq:abstractgrowth} this extends to every \(p>1\).
+Indeed choose \(R_0\ge2(1+|u|)\). The inner range is finite and
+excludes \(u\). On \(R<|v|\le2R\), \(R=2^jR_0,\ j\ge0\),
+\eqref{eq:abstractgrowth} bounds the contribution by
+\(O_{m,p}(R^{1-p}\log(2+2R))\), summable in \(j\).
+The cutoff is independent of \(L\), so there is no logarithmic loss
+in \(L\).
+More generally, for ordinates of zeros on a vertical line of an entire function
+of order at most one, apply Jensen's formula about any point where
+the function is nonzero,
+using a radius in \((2R,3R)\) with no zeros on the circle. The disk of
+radius \(R\) then contains \(O_\epsilon(R^{1+\epsilon})\) zeros
+with multiplicity. Take \(0<\epsilon<p-1\) in the same dyadic sum.
+
+Write \(n_m=|F_m|\). For \(v\in Z_m\setminus F_m\),
+Cauchy--Schwarz in \eqref{eq:interpolated} gives
+\begin{equation}\label{eq:dom}
+ |z^{P_L^{(\omega)}}_{mk,v}|^2
+ \le \frac{n_m M^2 C_q^2}{L^{2q}}\sum_{u\in F_m}|v-u|^{-2q},
+\end{equation}
+where \(q=1,\ C_1=2\) for the rectangle and
+\(C_q=\|\psi^{(q)}\|_1\) for every positive integer \(q\) for the
+smooth window. Sum with weights \(r_m(v)/(2d_m)\) in
+\eqref{eq:residual}. Its second sum vanishes. Equations
+\eqref{eq:tails} and \eqref{eq:dom} prove \eqref{eq:abstractrates}, with
+\(q=\lceil N/2\rceil\) in the smooth case. The exact constraints
+have already removed all prescribed terms.
+
+\begin{proposition}[Oscillation of the rectangular error]\label{prop:oscillation}
+Under the hypotheses of Theorem~\ref{thm:windows}, including the unused
+atom in a nonzero coordinate, the rectangular family satisfies
+\eqref{eq:oscillation}.
+\end{proposition}
+\begin{proof}
+Choose such a coordinate \(m,k\) and an atom
+\(v\in Z_m\setminus F_m\). Write
+\(z_{mk,v}=z^{P_L}_{mk,v}\) and \(b_u=c_{mk,u}/(i(u-v))\).
+Then
+\begin{equation}\label{eq:phase-sum}
+ \begin{aligned}
+ Lz_{mk,v}
+ &=\sum_{u\in F_m}\beta_{mk,u}(L)
+                   \frac{e^{i(u-v)L}-1}{i(u-v)}\\
+ &=\sum_{u\in F_m} b_u(e^{i(u-v)L}-1)+O_{F,c,v}(L^{-1}).
+ \end{aligned}
+\end{equation}
+The frequencies \(u-v\) are distinct and nonzero. The average of
+\(e^{i\theta L}\) on \([X,2X]\) has modulus at most \(2/(X|\theta|)\)
+for \(\theta\ne0\). Thus the mean of \(|Lz_{mk,v}|^2\) tends to
+\(\sum_u|b_u|^2+|\sum_u b_u|^2>0\). Its positive spectral weight
+gives the positive upper limit, finite by \eqref{eq:abstractrates}.
+
+For the lower limit enumerate all differences \(u-v\) in
+\eqref{eq:phase-sum} across the finitely many blocks and their
+at most countably many unprescribed atoms. For a finite list repeat
+it periodically. For each finite prefix, the
+vectors of phases at integer lengths have a convergent subsequence
+in a finite torus. Differences of two sufficiently late indices,
+arbitrarily far apart, give simultaneous returns arbitrarily close
+to the identity. For the first \(j\) differences choose such a length
+\(L_j>j\) with each phase within \(1/j\) of one. Then
+\(L_j z^{P_{L_j}}_{mk,v}\) tends to zero as \(j\to\infty\) for each fixed
+\(m,k,v\) in the residual sum. The bounded coefficients and the
+first line of \eqref{eq:phase-sum} give this pointwise limit.
+By \eqref{eq:dom} after multiplication by \(L_j^2\), the weighted
+majorant is summable by \eqref{eq:tails}. Dominated convergence
+gives \(L_j^2\mathcal R_Z(P_{L_j})\to0\).
+\end{proof}
+
+This completes the proof of Theorem~\ref{thm:windows}.
+
+\begin{remark}[Fixed observations and the size of the gap]
+Fix \(v>0\) in \(Z_m\), and prescribe one coordinate equal to one
+at both \(\pm u_L\), \(u_L=v+L^{-2}\). Eventually \(D(c_L)=0\)
+by isolation, and \(\beta_{\pm u_L}=1+O(L^{-1})\).
+In \eqref{eq:interpolated}, \(W_\omega(-1/L)\to1\) and
+\(W_\omega(L(v+u_L))\to0\). The value at \(v\) tends to one for
+either window, precluding uniform spectral decay for moving targets.
+
+Under (D) with (L) and smooth (W), for fixed nonzero data, \eqref{eq:abstractgap} forces a positive spectral
+error at each finite length. Taking \(L=D_{\mathrm{supp}}\) in the smooth family
+shows that every admissible spectral gap constant in \eqref{eq:abstractgap}
+satisfies \(\kappa_{D_{\mathrm{supp}},F}\|c\|_2^2\ll_N D_{\mathrm{supp}}^{-N}\) for every \(N\)
+as \(D_{\mathrm{supp}}\to\infty\). Any contribution of order \(L^{-1}\) to the total
+error of either family would have to come from \(\mathcal R_E\).
+The spectral estimates alone do not decide its existence.
+\end{remark}
+
+\section{Bounded-Lipschitz recovery and the squared-scan criterion}\label{sec:recovery}
+\subsection{Observations and the two measures}
+
+Fix one block satisfying (T), put \(d=d_m\), and let \(v\) be
+\(\omega_\square\) or any nonzero real \(C_c^\infty((0,1))\) window.
+There is no integral constraint. Define
+\[
+ \begin{gathered}
+ n_v=\int_\R v^2,\qquad k_L^v(x)=|\widehat v(Lx)|^2,\\
+ M_L^v(\tau)=\sum_{u\in Z_m}r_m(u)k_L^v(u-\tau),\qquad
+ \mu_{m,j}=\sum_{u\in Z_m}r_m(u)^j\delta_u .
+ \end{gathered}
+\]
+Write \(k_L(x)=\sinc^2(Lx/2)\) and \(M_L\) for the rectangle.
+For \(L\ge1\) the scan hypothesis is as follows.
+
+\smallskip
+\noindent\textbf{(Obs) Scan bound.}
+The functions \(X_L\) are Borel and for each \(K_T=[-T,T]\),
+\begin{equation}\label{eq:scanaxiom}
+ 0\le\Delta_L=X_L-M_L^v\le C_T/L\quad\text{on }K_T.
+\end{equation}
+For a sum of two energies, the lower inequality follows from (L) when
+the only nontrivial coordinates are
+\(\sqrt{2d}\,v(t/L)b_\alpha(\tau t)/L\) in the same coordinate,
+where \(b_c=\cos\) and \(b_s=\sin\). Indeed with
+\(W_\pm=\widehat v(L(u\pm\tau))\), their transforms are
+\(\sqrt{2d}(W_-+W_+)/2\) and \(\sqrt{2d}(W_--W_+)/(2i)\).
+The sum of their squares in modulus divided by \(2d\) is
+\((|W_-|^2+|W_+|^2)/2\). Reflection on finite symmetric sets
+and exhaustion give \(M_L^v\) exactly, even at \(\tau=0\).
+The upper inequality is a separate requirement.
+
+\begin{theorem}[Dual-phase recovery]\label{thm:dual}
+Under (T) and (Obs), \(M_L^v\) is continuous and
+\(X_L(\tau)\to |\widehat v(0)|^2r_m(\tau)\) at every fixed frequency.
+Let \(\phi\in C_c(\R)\)
+be real or complex. For the rectangle,
+if \(\epsilon_L>0\) tends to zero with \(L\epsilon_L\to\infty\),
+and \(p_L>1\) tends to one with \((p_L-1)\log L\to\infty\), then
+\begin{align}
+ \frac L{2\pi}\int_\R\phi(\tau)(X_L(\tau)-\epsilon_L)_+\dd\tau
+    &\longrightarrow \mu_{m,1}(\phi),\label{eq:C2a}\\
+ \frac{3L}{4\pi}\int_\R\phi(\tau)X_L(\tau)^2\dd\tau
+    &\longrightarrow \mu_{m,2}(\phi),\label{eq:C2b}\\
+ \frac L{2\pi}\int_\R\phi(\tau)X_L(\tau)^{p_L}\dd\tau
+    &\longrightarrow \mu_{m,1}(\phi).\label{eq:C2c}
+\end{align}
+For a smooth window the same limits hold with \(L/(2\pi n_v)\)
+in the first and third lines and \(L/\int_\R|\widehat v(x)|^4\dd x\) in
+the second. All three limits are uniform over scans with common
+constants in (Obs). For either window,
+\begin{equation}\label{eq:linearabstract}
+ \begin{gathered}
+ \frac L{2\pi n_v}\int\phi X_L\longrightarrow\mu_{m,1}(\phi)
+       \quad\text{for all }\phi\in C_c(\R)\\
+ \iff\quad L\Delta_L\longrightarrow0\quad\text{in }L^1_{\mathrm{loc}}(\R).
+ \end{gathered}
+\end{equation}
+If \(Z_m\ne\varnothing\), recovery with the unmodified linear
+factor \(L/(2\pi)\) also requires \(n_v=1\).
+\end{theorem}
+
+\subsection{Localization}
+For the rectangle, (T) immediately gives the following decomposition.
+Let \(U_T=Z_m\cap[-T-1,T+1]\), a finite symmetric set, possibly
+empty. Since \(k_L(x)\le\min(1,4/(Lx)^2)\) for \(x\ne0\), on \(K_T\)
+we have
+\begin{equation}\label{eq:near}
+ \begin{aligned}
+ M_L&=N_L+R_L,\qquad
+ N_L(\tau)=\sum_{u\in U_T}r_m(u)k_L(u-\tau),\\
+ 0&\le R_L(\tau)\le\frac4{L^2}
+     \sum_{u\in Z_m\setminus U_T}\frac{r_m(u)}{(|u|-T)^2}
+      \ll_{m,T}L^{-2}.
+ \end{aligned}
+\end{equation}
+The majorant is summable by comparison on the tails. This proves
+local uniform convergence of the series, continuity of \(M_L\) and
+a common bound on \(K_T\) for \(L\ge1\).
+For any fixed \(u_0\in\R\), any \(J>0\) and \(|a|\le J\), it follows
+that
+\begin{equation}\label{eq:localpeak}
+ X_L(u_0+a/L)=r_m(u_0)\sinc^2(a/2)+O_{m,u_0,J}(L^{-1}).
+\end{equation}
+Choose a fixed band containing these frequencies. In \eqref{eq:near}
+the other finitely many nearby ordinates have fixed positive distance
+from \(u_0\), so their total contribution is \(O(L^{-2})\).
+This proves pointwise convergence at \(a=0\), including at the center
+and off the spectrum. On a band containing an atom in its interior,
+any fixed \(0<|a|<2\pi\) shows why convergence to \(r_m\) itself
+cannot be uniform.
+
+For smooth \(v\) the same localization estimates follow with
+\(|\widehat v(x)|^2\ll_v\min(1,|x|^{-2})\), replacing the peak
+in \eqref{eq:localpeak} by \(r_m(u_0)|\widehat v(a)|^2\).
+In particular the pointwise response uses the squared integral,
+whereas integrated recovery uses the integral of the square.
+
+First prove the integral assertions for the rectangle. Put
+\(C=C_T\), \(b_L=L\Delta_L\) and fix a test \(\phi\)
+supported in \(K_T\). Integrals against \(\phi\) are over \(\R\)
+with respect to \(\dd\tau\). Constants indexed by \(\phi\) may
+depend on the block and \(T\).
+
+\subsection{Mass of a peak}
+For \(g=\ind_{(-1/2,1/2)}\) we have
+\(\widehat g(x)=\sinc(x/2)\) and \(g*g(t)=(1-|t|)_+\).
+Plancherel \cite{Fol} for these two functions gives
+\[
+ \int_\R\sinc^2 y\dd y=\pi,\qquad
+ \int_\R\sinc^4 y\dd y=\pi\int_{-1}^1(1-|t|)^2\dd t
+     =\frac{2\pi}3 .
+\]
+Thus \(\int k_L=2\pi/L\) and \(\int k_L^2=4\pi/(3L)\).
+With \(a_1=1/(2\pi)\), \(a_2=3/(4\pi)\), substitution gives
+for \(j=1,2\)
+\begin{equation}\label{eq:mass}
+ \begin{aligned}
+ a_j L\int_\R\phi(\tau)k_L(\tau-u)^j\dd\tau
+ &=2a_j\int_\R\phi(u+2y/L)\sinc^{2j}y\dd y\\
+ &\longrightarrow\phi(u).
+ \end{aligned}
+\end{equation}
+Dominated convergence applies on the whole line, including when
+\(u\) is at a support endpoint. Summing the finitely many nearby
+peaks and using \eqref{eq:near} gives
+\begin{equation}\label{eq:area}
+ \int_{K_T} M_L\dd\tau=O_{m,T}(L^{-1}),\qquad
+ \frac L{2\pi}\int\phi M_L\longrightarrow\mu_{m,1}(\phi).
+\end{equation}
+The normalized contribution from the far tail is \(O_\phi(L^{-1})\).
+
+\subsection{Thresholded recovery of the counting measure}
+Eventually \(\epsilon_L\ge C/L\), so
+\[
+ \begin{gathered}
+ (M_L-\epsilon_L)_+\le(X_L-\epsilon_L)_+\le M_L,\\
+ 0\le M_L-(X_L-\epsilon_L)_+\le\min(M_L,\epsilon_L).
+ \end{gathered}
+\]
+The minimum with a positive constant is subadditive on nonnegative
+numbers. Use \eqref{eq:near} and take absolute values outside the
+difference for signed or complex tests. For a single peak of weight
+\(r>0\),
+\[
+ L\int_\R\min(rk_L(\tau-u),\epsilon)\dd\tau
+ \le2\int_\R\min(r/y^2,\epsilon)\dd y=8\sqrt{r\epsilon},
+\]
+by splitting at \(|y|=\sqrt{r/\epsilon}\).
+The normalized loss is \(O_\phi(\sqrt{\epsilon_L}+L^{-1})\).
+This proves \eqref{eq:C2a} by \eqref{eq:area} without knowing \(C\).
+For Lipschitz \(\phi\) the total error is
+\(O_\phi(\sqrt{\epsilon_L}+\log(2+L)/L)\), since the error in
+\eqref{eq:mass} for \(j=1\) is bounded by a constant times
+\(\int_\R\min(|y|/L,1)\min(1,|y|^{-2})\dd y\).
+
+\subsection{Threshold-free recovery of squared multiplicities}
+The area bound in \eqref{eq:area} gives
+\[
+ \begin{aligned}
+ L\left|\int\phi(X_L^2-M_L^2)\right|
+ &\le L\|\phi\|_\infty\int_{K_T}(2M_L\Delta_L+\Delta_L^2)\dd\tau\\
+ &\le\|\phi\|_\infty
+  \left(2C\int_{K_T}M_L\dd\tau+2TC^2/L\right)=O_\phi(L^{-1}).
+ \end{aligned}
+\]
+Likewise \(L\int_{K_T}|M_L^2-N_L^2|\dd\tau\) is at most
+\(2L\|R_L\|_{\infty,K_T}\int_{K_T}M_L\dd\tau=O(L^{-2})\).
+In \(N_L^2\) the diagonal terms give \(r_m(u)^2\phi(u)\) by
+\eqref{eq:mass}. For distinct \(u,v\) put \(\delta=|u-v|\).
+At least one distance from \(\tau\) is at least \(\delta/2\), so
+\begin{equation}\label{eq:cross}
+ k_L(\tau-u)k_L(\tau-v)\le
+ \frac{16}{L^2\delta^2}\bigl(k_L(\tau-u)+k_L(\tau-v)\bigr).
+\end{equation}
+After integration and multiplication by \(L\) this is
+\(O((L\delta)^{-2})\). Only a fixed finite set of pairs is involved.
+This proves \eqref{eq:C2b}. For Lipschitz \(\phi\) the total error
+is \(O_\phi(L^{-1})\) since \(\int_\R |y|\sinc^4 y\dd y<\infty\).
+
+\subsection{Powers tending to one and the background term}
+For real \(p\ge1\) define
+\[
+ c(p)=\int_\R|\sinc y|^{2p}\dd y,\qquad
+ \int_\R k_L(x)^p\dd x=\frac{2c(p)}L.
+\]
+The exact unit-mass factor is \(L/(2c(p))\).
+Since \(|\sinc y|^{2p}\le\sinc^2 y\), dominated convergence gives
+\(c(p)\to\pi\) as \(p\downarrow1\). This justifies the asymptotic
+normalization in \eqref{eq:C2c} even for nonintegral powers.
+
+\begin{proposition}[Varying-power background decomposition]\label{prop:background}
+Under \eqref{eq:near} and the bounds on \(\Delta_L\) above, for
+any \(p=p_L>1\) tending to one, with no rate restriction,
+\begin{equation}\label{eq:background}
+ \begin{aligned}
+ \frac L{2\pi}\int\phi X_L^p
+ &=\mu_{m,1}(\phi)
+  +\frac{L^{1-p}}{2\pi}\int\phi(\tau)L\Delta_L(\tau)\dd\tau\\
+ &\quad+o_\phi(1).
+ \end{aligned}
+\end{equation}
+The remainder is uniform over the allowed scans.
+\end{proposition}
+
+\begin{proof}
+Choose \(H_T\ge1\) bounding \(M_L\) on \(K_T\). For nonnegative
+tests use
+\[
+ \sum_{u\in U_T}\bigl(r_m(u) k_L(\tau-u)\bigr)^p
+      \le M_L(\tau)^p\le H_T^{p-1}M_L(\tau).
+\]
+Multiply by \(L\phi/(2\pi)\) and integrate. Each term on the left
+has the limit \(r_m(u)\phi(u)\) by the substitution in
+\eqref{eq:mass}, using \(r_m(u)^p\to r_m(u)\) and the preceding
+domination. The right side gives the same sum by \eqref{eq:area}.
+Apply this to the positive and negative parts of the real and
+imaginary parts of \(\phi\).
+
+For \(a,b\ge0\), convexity and superadditivity give
+\[
+ 0\le(a+b)^p-a^p-b^p\le(2^{p-1}-1)(a^p+b^p).
+\]
+By \eqref{eq:area}, \(L\int_{K_T} M_L^p\dd\tau=O(1)\), and
+\(L\int_{K_T}\Delta_L^p\dd\tau=O(L^{1-p})=O(1)\).
+Thus the normalized mixed error is \(o_\phi(1)\).
+Uniform convergence of \(x^p\) to \(x\) on \([0,C]\)
+gives
+\[
+ L\int\phi\Delta_L^p=L^{1-p}\int\phi b_L^p
+                   =L^{1-p}\int\phi b_L+o_\phi(1).
+\]
+Combining the three estimates gives \eqref{eq:background}.
+\end{proof}
+
+When \((p_L-1)\log L\to\infty\), the background term vanishes.
+This proves \eqref{eq:C2c}.
+
+\subsection{What the unthresholded linear integral would require}
+\begin{remark}[Necessary and sufficient condition]\label{rem:linear}
+For any given family of scans, \eqref{eq:area} gives
+\[
+ \frac L{2\pi}\int\phi X_L
+ =\mu_{m,1}(\phi)+\frac1{2\pi}\int\phi b_L+o_\phi(1).
+\]
+Thus linear recovery for every \(\phi\in C_c(\R)\) holds if and
+only if, for every compact interval \(K\),
+\begin{equation}\label{eq:criterion}
+ L\int_K\Delta_L(\tau)\dd\tau\longrightarrow0 .
+\end{equation}
+Sufficiency follows by absolute values. For necessity choose a
+nonnegative continuous compactly supported test equal to one on \(K\)
+and use \(\Delta_L\ge0\). For scans increasing in a positive width parameter,
+uniform recovery over all widths
+is equivalent to \eqref{eq:criterion} for the supremum scan. For
+necessity pass through integer widths by monotone convergence at
+each \(L\), and for sufficiency dominate by that scan.
+
+On each \([-n,n]\), \(b_L\) is bounded in \(L^\infty\).
+Weak-star compactness, separability of \(L^1\) and diagonal extraction
+give a subsequence from every sequence \(L\to\infty\) with local
+weak-star limit \(0\le b\in L^\infty_{\mathrm{loc}}\). Along this subsequence
+the vague limit is
+\[
+ \frac L{2\pi}X_L(\tau)\dd\tau
+ \ \longrightarrow\ \mu_{m,1}+\frac{b(\tau)}{2\pi}\dd\tau .
+\]
+The atomic part is always the counting measure.
+\end{remark}
+
+\begin{remark}[Counterexample to deduction from the scan bound]
+For a constant \(a>0\), the continuous comparison functions
+\(X_L^*=M_L+a/L\) obey the same type of one-sided bound as
+\eqref{eq:scanaxiom} and can be independent of width. Their normalized
+linear integrals have the extra limit \((a/(2\pi))\int\phi\).
+A nonzero nonnegative test inside an interval free of atoms detects it.
+Alternating between two positive constants can even destroy
+convergence. In \eqref{eq:background}, the choice
+\(p_L=1+1/\log L\) for \(L>1\) leaves
+\((a/(2\pi e))\int\phi\). More generally universal recovery under
+the scan bound alone requires \(L^{1-p_L}\to0\). These comparison
+functions disprove the implication from (Obs) alone.
+\end{remark}
+
+\subsection{General windows and normalization}
+Put \(h=|\widehat v|^2\), \(I_j=\int_\R h^j\), \(j=1,2\).
+Then \(0<I_j<\infty\) and \(I_1=2\pi n_v\) by Plancherel.
+The substitution underlying \eqref{eq:mass} becomes
+\[
+ \frac L{I_j}\int\phi(\tau)k_L^v(u-\tau)^j\dd\tau
+ =\frac1{I_j}\int\phi(u-x/L)h(x)^j\dd x\longrightarrow\phi(u).
+\]
+This treats support endpoints and the center. Localization gives
+\eqref{eq:area} with \(M_L^v\) and \(L/I_1\).
+The threshold loss is still \(O_\phi(\sqrt{\epsilon_L}+L^{-1})\)
+by integrating \(\min(C_v r/x^2,\epsilon_L)\). For distinct
+atoms, one factor in \eqref{eq:cross} is \(O_v((L\delta)^{-2})\).
+Thus the same mixed-term estimates and diagonal argument give the
+second limit with \(L/I_2\). For \(1\le p\le2\) use
+\(h^p\le\max(1,\|h\|_\infty)h\) in the single-peak substitution.
+The squeeze and convexity argument of Proposition~\ref{prop:background}
+then gives \eqref{eq:background} with both denominators \(2\pi\)
+replaced by \(I_1\). Finally the normalized linear integral equals
+\[
+ \mu_{m,1}(\phi)+I_1^{-1}\int\phi b_L+o_\phi(1).
+\]
+The positive cutoff argument in Remark~\ref{rem:linear} proves
+\eqref{eq:linearabstract}, also uniformly in increasing widths via
+their supremum when it satisfies (Obs).
+
+If \(n_v>1\), a nonnegative test positive at an atom gives excess
+mass already from the spectral part with the original factor.
+If \(0<n_v<1\), choose an isolated atom \(u\) and tests between
+zero and one equal to one at \(u\), supported in
+\([u-\epsilon,u+\epsilon]\subset K_T\) with no other atom.
+The missing mass \((1-n_v)r_m(u)\) exceeds the maximum possible
+background \(C_T\epsilon/\pi\) for small enough \(\epsilon\).
+This proves the necessity assertion and completes
+Theorem~\ref{thm:dual}. In particular a real smooth interpolation
+window with \(\int_0^1\psi=1\) has \(n_\psi>1\) by strict
+Cauchy--Schwarz, since it vanishes near the endpoints. Sign changes
+do not alter this conclusion. One can normalize \(v\) in \(L^2\)
+for recovery independently of the interpolation convention.
+
+\subsection{Growing Lipschitz radii}
+
+Allow the band and the spectrum to vary. Use the notation of
+\eqref{eq:near} under (T), or take any finite set \(U_T\subset[-T-1,T+1]\)
+with positive real weights \(r_u\) and set \(M_L=N_L,\ R_L=0\).
+Write \(k(x)=\sinc^2(x/2)\), \(k_u(t)=k(L(t-u))\),
+\(W_j=\mathfrak N_j(T)=\sum_{U_T}r_u^j\) and
+\(\mu_j=\sum_{U_T}r_u^j\delta_u\) on tests supported in \(K_T\).
+For \(L,B\ge1,\ T>0\) put
+\[
+ \begin{aligned}
+ \mathcal B_B(T)&=\{\phi:\R\to\C:\supp\phi\subset K_T,\
+       \|\phi\|_\infty\le1,\ \operatorname{Lip}_{\R}\phi\le B\},\\
+ \chi_B(t)&=\min(1,B(T-|t|)_+),\qquad \chi=\chi_1,\quad b=B/L,\\
+ W_1D_1(X,\epsilon)&=\sup_{\phi\in\mathcal B_B(T)}
+   \left|a_1L\int\phi(X-\epsilon)_+-\mu_1(\phi)\right|,\\
+ W_2D_2(X)&=\sup_{\phi\in\mathcal B_B(T)}
+   \left|a_2L\int\phi X^2-\mu_2(\phi)\right|.
+ \end{aligned}
+\]
+Here \(a_1=1/(2\pi),\ a_2=3/(4\pi)\). Use only absolute errors
+for an empty set. Tests vanish at both endpoints, so zero extension
+preserves the Lipschitz bound and \(|\phi|\le\chi_B\).
+Tests may depend on the spectrum and all parameters.
+
+\subsection{Threshold loss and spatial resolution}
+\begin{proposition}\label{prop:modulus}
+For a Borel scan with \(0\le X-M_L\le e\) on \(K_T\) and
+\(\epsilon\ge0\), put \(\Omega(b)=\min(1,b\log(2+1/b))\). Then
+\begin{equation}\label{eq:firstfinite}
+ \begin{aligned}
+ W_1D_1(X,\epsilon)
+ &\le\sum_{U_T}\min\{r_u,4\sqrt{r_u\epsilon}/\pi\}
+      +W_1\omega_1(b)\\
+ &\quad+a_1L\int_{K_T}R_L+\frac{TL}{\pi}(e-\epsilon)_+,\\
+ \omega_1(b)&=a_1\int_\R\min(2,b|x|)k(x)\dd x\ll\Omega(b).
+ \end{aligned}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Subtract \(N_L\) from \((X-\epsilon)_+\). The difference lies
+between \(-\min(N_L,\epsilon)\) and \(R_L+(e-\epsilon)_+\).
+Subadditivity of the minimum bounds the loss peak by peak.
+After scaling, the integral per peak is at most \(2\pi r_u\)
+and at most \(\int\min(4r_u/x^2,\epsilon)\dd x=8\sqrt{r_u\epsilon}\).
+The cost of replacing \(\phi(u+x/L)\) by \(\phi(u)\) is bounded
+by \(\min(2,b|x|)\). For \(b\le1\) split the positive axis at
+\(2,2/b\) and use \(k\le\min(1,4/x^2)\) to obtain
+\(\omega_1\le b(6+4\log(1/b))/\pi\). Always \(\omega_1\le2\).
+\end{proof}
+
+\begin{theorem}[Sharp worst-case error over admissible Borel scans]\label{thm:worst}
+Let \(L\to\infty,\ T\ge3,\ 1\le S=o(L)\), and assume \(r_u\ge1\).
+For some fixed \(K\ge1\) suppose the set
+\[
+ G_1=\left\{u\in U_T:|u|\le T-2,\
+           \sum_{v\in U_T:\,|v-u|\le1/S}r_v\le K\right\}
+\]
+has weight at least \(W_1/2>0\), and
+\(L\int_{K_T}R_L=o(W_1\sqrt{S/L})\).
+Fix a Borel upper envelope \(M_L\le H_L\le M_L+\eta\) on the band,
+\(\eta=cS/L,\ c>0\) fixed. For all \(B\ge1,\ \epsilon\ge\eta\),
+\[
+ \sup_{\substack{X\ \mathrm{Borel}\\ M_L\le X\le H_L}}
+ D_1(X,\epsilon)\asymp\min(1,\sqrt\epsilon)+\Omega(B/L).
+\]
+For \(\eta\le\epsilon=o(1)\), any individual admissible sequence
+recovers uniformly over the tests if and only if \(B=o(L)\).
+\end{theorem}
+\begin{proof}
+The upper estimate follows from \eqref{eq:firstfinite}. Put
+\(\mathcal J(f)=a_1L\int fM_L\). The same estimate at radius one
+and zero threshold for the exact scan gives
+\[
+ |\mathcal J(\chi)-\mu_1(\chi)|/W_1
+ \ll \log(2+L)/L+L\int_{K_T}R_L/W_1=o(\sqrt{S/L}).
+\]
+For the threshold lower bound choose \(X=M_L\) and
+\(s=\min(1,\epsilon)\). Each interval \(u+[0,4/(L\sqrt s)]\)
+for \(u\in G_1\) eventually has length below \(1/S\), lies on the
+plateau of \(\chi\) and overlaps at most \(K\) times, by the local
+weight condition. There are at least \(W_1/(2K)\) such intervals.
+On \(0\le x\le4/\sqrt s\) one has
+\(\min(k(x),s)\ge(s/4)\sin^2(x/2)\), and
+\(\int_0^Y\sin^2(x/2)\dd x=(Y-\sin Y)/2\ge Y/4\) for \(Y\ge4\).
+Thus \(a_1L\int\chi\min(M_L,\epsilon)\gg W_1\sqrt s\), which
+dominates the preceding error.
+
+For every admissible scan take
+\(\phi=\min\{\chi,(1-B\operatorname{dist}(\cdot,U_T))_+\}\).
+This test agrees with \(\chi\) on the atoms. Since
+\((X-\epsilon)_+\le M_L\),
+\[
+ W_1D_1(X,\epsilon)\ge\mathcal J(\chi-\phi)
+                         -|\mathcal J(\chi)-\mu_1(\chi)|.
+\]
+For \(B<S\) the threshold term absorbs \(\Omega(b)\).
+Otherwise fix \(u\in G_1\), set \(x=L(t-u)\), and on
+\([Y,2Y]\), \(4\le Y\le L/(4S)\), remove intervals of radius
+\(\lambda Y,\ \lambda=1/(16K)\), about all \(L(v-u)\).
+Only the \(1/S\) neighbors can contribute. The length removed
+is at most \(Y/8\), while the original integral of \(\sin^2(x/2)\)
+is at least \(Y/2-1\). On the remainder \(\chi=1\), giving
+\[
+ \int_Y^{2Y}(\chi-\phi)(u+x/L)k(x)\dd x
+ \ge\min(1,b\lambda Y)/(8Y).
+\]
+Take \(Y=4\) if \(b\ge1/16\), and otherwise sum over
+\(Y=4\cdot2^j\le1/(4b)\), \(j\ge0\). This gives
+\(\gg\Omega(b)\) per peak. Sum with weights by linearity.
+Taking the larger lower bound proves the order assertion.
+If \(b\) stays bounded below on a subsequence, the last test alone
+excludes convergence for every scan on it.
+\end{proof}
+
+\subsection{The cross-kernel and local pairs}
+Put \(w(0)=1\) and \(w(z)=\min(1,|z|^{-2})\) for \(z\ne0\).
+Count ordered pairs and combine weights at coincident points.
+Write
+\[
+ \mathcal C=\mathcal C_{L,T}=\sum_{u\ne v}r_ur_v w(L(u-v)),
+ \qquad P_R=\sum_{0<L|u-v|\le R}r_ur_v
+\]
+over \(U_T\).
+
+\begin{lemma}\label{lem:crosskernel}
+For \(z=L(u-v)\) one has
+\begin{equation}\label{eq:crosskernel}
+ \begin{aligned}
+ a_2L\int_\R k_u k_v&=F(z)=3\int_0^1(1-t)^2\cos(zt)\dd t,\\
+ F(0)&=1,\qquad F(z)=6(1-\sinc z)/z^2\quad(z\ne0),\\
+ 0&<\tfrac45w(z)\le F(z)\le9w(z).
+ \end{aligned}
+\end{equation}
+For every finite positive-weight spectrum and \(L>0,\ R\ge1\),
+\begin{equation}\label{eq:localpairs}
+ R^{-2}P_R\le\mathcal C\le P_R+
+        (2+2\zeta(2))R^{-2}(W_2+P_R).
+\end{equation}
+Thus along any arrays with eventually positive \(W_2\),
+\(\mathcal C=o(W_2)\) exactly when \(P_R=o(W_2)\) for
+\emph{every} fixed \(R>0\).
+\end{lemma}
+\begin{proof}
+The triangle transform in \eqref{eq:mass} gives
+\(\widehat k_u(\xi)=e^{-iu\xi}(2\pi/L)(1-|\xi|/L)_+\).
+Plancherel with factor \(1/(2\pi)\) and two integrations by parts
+give the formulas. The cosine bounds give \(1-z^2/20\le F\le1\),
+using \(\int_0^1t^2(1-t)^2\dd t=1/30\). On \(|z|\le2\)
+this suffices, and beyond it \(3/z^2\le F\le9/z^2\).
+
+Group \(Lu\) in cells \([jR,(j+1)R)\) of mass \(s_j\).
+Then \(\sum s_js_{j+k}\le\sum s_j^2\le W_2+P_R\).
+Pairs farther than \(R\) lie in distinct cells. Charge \(R^{-2}\)
+for adjacent cells and \(((k-1)R)^{-2}\) for cell offset \(k\ge2\)
+in either direction. The near weights lie in \([R^{-2},1]\).
+This proves \eqref{eq:localpairs}. Divide by \(W_2\), take a limsup
+for fixed \(R\), then let \(R\to\infty\). Monotonicity covers \(R<1\).
+\end{proof}
+
+One fixed radius misses equally spaced points at scaled spacing
+\(2R\), whose adjacent pairs contribute a positive proportion.
+Conversely the scaled unit-weight set
+\(\{n,2n,\ldots,n^2\}\cup\{n+1/n\}\) passes every fixed-radius
+test as \(n\to\infty\) despite its vanishing minimum spacing.
+
+\subsection{A converse for the squared scan}
+For a Borel \(X\ge N_L\) in \(L^2(K_T)\) put
+\[
+ E_\partial=\left(\sum_{|u|>T-2,\,u\in U_T}r_u\right)^2,\qquad
+ \beta_B(X)=\frac{a_2L}{W_2}\int_{K_T}\chi_B(X^2-N_L^2).
+\]
+This includes both the discarded peaks and the observation error.
+If \(0\le X-N_L\le q\), integration of \(2qN_L+q^2\) gives
+\begin{equation}\label{eq:beta}
+ 0\le\beta_B(X)\le3qW_1/W_2+3TLq^2/(2\pi W_2).
+\end{equation}
+
+\begin{theorem}[Squared recovery]\label{thm:squareiff}
+Let \(L\to\infty,\ T\ge3,\ W_2>0,\ E_\partial=o(W_2)\).
+For every nonempty family \(\mathcal Y\) of the preceding scans,
+possibly a singleton and varying with the parameters,
+\[
+ \sup_{\mathcal Y}D_2\to0\quad\iff\quad
+ B=o(L),\qquad \mathcal C=o(W_2),\qquad \sup_{\mathcal Y}\beta_B\to0 .
+\]
+Without the edge hypothesis the following finite bounds still hold.
+\begin{equation}\label{eq:squarebounds}
+ \begin{aligned}
+ D_2(X)&\le\min(2,6b/\pi)+9\mathcal C/W_2+\beta_B(X),\\
+ D_2(X)&\ge\tfrac45\mathcal C/W_2-
+ O\left(E_\partial/W_2+L^{-2}(1+\mathcal C/W_2)\right).
+ \end{aligned}
+\end{equation}
+\end{theorem}
+\begin{proof}
+In \(N_L^2\) bound the diagonal translation error by
+\[
+ a_2\int\min(2,b|x|)k(x)^2\dd x.
+\]
+Splitting at \(|x|=2\) gives \(\int|x|k^2\le8\).
+Bound each cross term by its entire mass via \eqref{eq:crosskernel}
+and the background by \(|\phi|\le\chi_B\).
+
+For the reverse bound test with \(\chi\). The full mass of \(N_L^2\)
+times \(a_2L\) is at least \(W_2+4\mathcal C/5\) and
+\(\mu_2(\chi)\le W_2\). We claim
+\[
+ L\int(1-\chi)N_L^2\ll E_\partial+L^{-2}(W_2+\mathcal C).
+\]
+Separate edge and interior by \((p+q)^2\le2p^2+2q^2\).
+The edge costs \(O(E_\partial)\) since \(F\le1\). On \(t\ge T-1\)
+put \(y=L(t-T+1)\) and group interior weights by
+\(j=\lfloor L(T-2-u)\rfloor\ge0\) with sums \(s_j\).
+Then \(\sum s_j^2\le W_2+\mathcal C\), and the interior square is
+at most
+\[
+ \begin{aligned}
+ 16\left(\sum_{j\ge0}\frac{s_j}{(L+y+j)^2}\right)^2
+ &\le16(W_2+\mathcal C)\sum_{j\ge0}(L+y+j)^{-4}\\
+ &\ll(W_2+\mathcal C)(L+y)^{-3}.
+ \end{aligned}
+\]
+Integral comparison gives the last step. Integrate in \(y\) and
+reflect for the left edge. This proves the claim and the lower
+bound since \(X^2\ge N_L^2\). Absorbing the \(L^{-2}\mathcal C\)
+term forces \(\mathcal C=o(W_2)\) under recovery.
+
+Keep interior centers \(u\) for which
+\(\sum_{0<L|v-u|\le4}r_v<r_u\), calling the set \(G_2\).
+The omitted square mass is at most \(E_\partial+P_4=o(W_2)\)
+by charging a failing center its weight times its neighbor mass.
+Thus \(G_2\) is eventually nonempty, and its centers are more than
+\(4/L\) apart by considering the smaller weight. The test
+\(\min(\chi,B\operatorname{dist}(\cdot,G_2))\) has target
+\(o(W_2)\) and value at least \(\min(1,b/2)\) on
+\(u+[1/2,1]/L\) for every retained \(u\). The diagonal alone
+therefore gives
+\[
+ D_2(X)\ge(1-o(1))\min(1,b/2)a_2\int_{1/2}^1k^2-o(1).
+\]
+Hence \(b\to0\). Now \(D_2(N_L)\to0\) by the upper bound, and
+testing with \(\chi_B\) gives \(\beta_B(X)\le D_2(X)+D_2(N_L)\).
+All estimates are uniform in the scan.
+\end{proof}
+
+\begin{remark}[Fixed bands and window factors]\label{rem:fixedband}
+Fix \(T>0\) under (T), with one sequence satisfying (Obs) or a
+nonempty family with a \emph{common} \(C_T\). If the closed band
+contains an atom, uniform squared recovery is equivalent to \(B=o(L)\).
+Indeed \(\mathcal C\to0\) and \(q\le C_T/L+O_T(L^{-2})\) by
+\eqref{eq:near}, so the upper estimate suffices. At an isolated
+interior atom use the preceding distance test with all of \(U_T\).
+The plateau factor on the indicated interval is bounded below by
+\(\min(1,(T-|u|)/2)\). With only endpoint atoms in the band,
+\(\chi_B\) has zero target and is at least \(\min(1,b/2)\) on
+the inward half-interval at either atom. Either case forces \(b\to0\).
+If all centers lie outside the closed band, positive distance gives
+\(N_L=O_T(L^{-2})\) there and absolute error \(O_T(L^{-1})\)
+for all \(B\).
+
+For the smooth windows of Section~\ref{sec:recovery} replace \(k\)
+by \(h=|\widehat v|^2\), \(N_L\) by \(N_L^v\) and \(a_2\) by
+\(1/I_2\) throughout. In particular for \(0\le X-N_L^v\le q\),
+\[
+ \begin{aligned}
+ \beta_{B,v}(X)&=\frac L{I_2W_2}\int_{K_T}\chi_B(X^2-(N_L^v)^2)\\
+ &\le\frac{2I_1qW_1}{I_2W_2}+\frac{2TLq^2}{I_2W_2}.
+ \end{aligned}
+\]
+The equivalence in Theorem~\ref{thm:squareiff} and the fixed-band
+conclusions persist. Indeed \(F_v(z)=\int h(x)h(x-z)\dd x/I_2\)
+is continuous, at most one, and \(O_v(w(z))\) by rapid decay.
+It is strictly positive since the real zeros of the nonzero entire
+transform are isolated. Write \(J_v\) for the off-diagonal sum
+with kernel \(F_v\). In the leakage proof replace the bound on
+\(\sum s_j^2\) by \(W_2+J_v/\min_{[-1,1]}F_v\). Absorption gives
+\(J_v=o(W_2)\), hence \(P_R=o(W_2)\) by the positive minimum on
+each compact interval. Apply \eqref{eq:localpairs}. The diagonal
+proof uses \(\int |x|h^2<\infty\) and \(\int_{1/2}^1h^2>0\).
+\end{remark}
+
+Theorems~\ref{thm:worst} and \ref{thm:squareiff} together with
+Lemma~\ref{lem:crosskernel} prove Theorem~\ref{thm:abstract}.
+
+\subsection{Two obstructions to squared recovery}
+The edge and background checks have separate roles. For example,
+put weight \(t_n=2^{2^n}\) at \(t_n+1/2\) and \(t_n+1/2+t_n^{-2}\)
+and reflect, for \(n\ge1\). This satisfies (T). At \(T=L=B=t_n\)
+the current pairs give \(\mathcal C/W_2\ge1-o(1)\),
+\(W_2\sim4t_n^2\). Older weights total \(O(\sqrt{t_n})\), so
+their normalized peak integral \(a_2L\int N_{\mathrm{old}}^2\) is
+\(O(t_n)\) by \(F\le1\). Current and later peaks together are
+\(O(1/t_n)\) on the band by inverse-square decay. Thus \(D_2(M_L)\to0\).
+Conversely on the unit-weight integer lattice take \(T=L,\ B=1\)
+and \(X=M_L+\sqrt{|t|}/L\). This satisfies (Obs) on every fixed band,
+\(E_\partial=O(1)\) and \(\mathcal C/W_2=O(L^{-2})\) by summing
+inverse squares. Yet \(\beta_1\ge a_2\int\chi|t|\dd t/(LW_2)\),
+whose right side tends to \(a_2/2\).
+
+\subsection{A discrete check on a finite spectrum}
+
+\begin{remark}[Independent numerical illustration]
+Take the five ordinates
+\((-2,\allowbreak-1.95,\allowbreak0,\allowbreak1.95,\allowbreak2)\) with weights \((2,1,3,1,2)\), respectively.
+Form \(M_L\) from this finite list, put \(X_L^*=M_L+1/(2L)\)
+and take \(\epsilon_L=\log(2+L)/L\). On \([-3,3]\) use the
+composite trapezoidal rule with step \(1/(20L)\) for integer \(L\).
+The linear and thresholded columns include \(L/(2\pi)\), and the
+square column includes \(3L/(4\pi)\).
+\[
+ \begin{array}{r|rrr}
+ L&\text{Linear}&\text{Thresholded}&\text{Square}\\ \hline
+ 64&9.4320&7.9179&24.0035\\
+ 4096&9.4768&8.7699&19.0045\\
+ 16384&9.4773&8.8742&19.0009\\ \hline
+ \text{Limit}&9+3/(2\pi)&9&19
+ \end{array}
+\]
+
+To verify the discrete limits, observe that the scaled coordinate
+\(y=L(\tau-u)/2\) has fixed mesh \(h=1/40\). For \(j=1,2\)
+and any offset \(\theta\), Poisson summation gives
+\[
+ h\sum_{n\in\mathbb Z}\sinc^{2j}\bigl(h(n+\theta)\bigr)
+     =\int_\R\sinc^{2j}y\dd y .
+\]
+Indeed the periodized sum converges uniformly for \(\theta\in[0,1]\)
+by quadratic decay. Its Fourier coefficients are the transform
+values at \(2\pi n/h\). The transform is supported in \([-2j,2j]\)
+by convolution of interval indicators, and \(2\pi/h=80\pi>4\).
+Only the constant coefficient remains. All centers are at least one
+unit from the integration endpoints. The omitted scaled tails and
+endpoint half-weight corrections are \(O(L^{-1})\) by the same
+decay. Equation~\eqref{eq:cross} bounds the discrete cross terms
+using the bounded normalized single-peak sums. The constant background
+adds exactly \(3/(2\pi)\) to the linear column and changes the square
+column by \(O(L^{-1})\).
+
+For the thresholded column, eventually \(\epsilon_L\ge1/(2L)\).
+By the pointwise comparison used to prove \eqref{eq:C2a}, the loss
+per peak is controlled by
+\[
+ h\sum_{n\in\mathbb Z}\min\bigl(r\sinc^2(h(n+\theta)),\epsilon\bigr)
+ \ll\sqrt{r\epsilon}+h\epsilon .
+\]
+Indeed bound the summands by \(\epsilon\) for
+\(|h(n+\theta)|\le\sqrt{r/\epsilon}\) and sum the inverse-square
+bound beyond, comparing each tail with an integral plus its first
+term. This proves the displayed limits for the actual mesh.
+\end{remark}
+
+\section{Exact discrepancy for symmetric power zeros}\label{sec:inputs}
+\subsection{Analytic normalization}
+Fix \(E,m\) as in Theorem~\ref{thm:main}. Use the unitary
+normalization \(L_m(s)=L(s,\Sym^m E)\), of conductor \(N_m\).
+By modularity for \(m=1\) and symmetric power functoriality
+\cite[Theorem~A and Corollary~B]{NT} for \(m\ge2\), this is a
+cuspidal standard \(L\)-function. We recall the classical analytic
+data used below \cite[Sec.~2]{HIJT}. With
+\(\Gamma_\R(s)=\pi^{-s/2}\Gamma(s/2)\) and
+\(\Gamma_\C(s)=2(2\pi)^{-s}\Gamma(s)\), the completion is
+\[
+ \mathcal L_m(s)=N_m^{s/2} L_m(s)
+ \prod_{0\le k<m/2}\Gamma_\C(s+(m-2k)/2)
+ \begin{cases}
+  1 & m\text{ odd},\\
+  \Gamma_\R(s+\delta_m) & m\text{ even},
+ \end{cases}
+\]
+where \(\delta_m\in\{0,1\}\) is congruent to \(m/2\) modulo two
+for even \(m\).
+We use the order-one growth of this entire function as recorded
+in \cite[Sec.~2, (i)--(iii)]{HIJT}.
+The normalized two-dimensional parameter has determinant one, so
+its symmetric powers are self-dual. We have real conjugation symmetry
+and \(\mathcal L_m(s)=\varepsilon_m\mathcal L_m(1-s)\) with
+\(\varepsilon_m=\pm1\).
+
+At primes of potentially good reduction the normalized reciprocal
+roots on the invariant space have modulus one. In the potentially
+multiplicative case the monodromy kernel leaves a line with root of
+modulus \(p^{-m/2}\), or inertia removes that line. After padding
+with zeros, all local parameters have modulus at most one. Thus the Euler product
+and Dirichlet series converge absolutely for \(\Re s>1\), with
+initial coefficient one. Write \(L_{\infty,m}\) for the conductor
+and gamma factors together. Using
+\(\Gamma_\C(s)=\Gamma_\R(s)\Gamma_\R(s+1)\), we obtain
+\[
+ L_{\infty,m}(s)=N_m^{s/2}\prod_{j=1}^{d_m}\Gamma_\R(s+\kappa_j).
+\]
+The shifts are \((m-2k)/2\) and \((m-2k)/2+1\) for each \(k\)
+above, with the extra \(\delta_m\) in even degree \(m\).
+All \(d_m\) shifts are real and nonnegative.
+
+Write the absolutely convergent series on \(\Re s>1\) as
+\[
+ -L'_m(s)/L_m(s)=\sum_{p,j\ge1}(\log p)b_m(p^j)p^{-js},
+\]
+where the first index ranges over primes. Each coefficient
+\(b_m(p^j)\) sums the \(j\)-th powers of the local parameters.
+It is real by conjugation symmetry and uniqueness, and has modulus
+at most \(d_m\). At a good prime let \(2\cos\theta_p\) be the
+normalized Frobenius trace. Then
+\[
+ b_m(p^j)=\mathsf U_m(j\theta_p),\qquad
+ \mathsf U_m(\theta)=\sum_{k=0}^m e^{i(m-2k)\theta}.
+\]
+We assume GRH for this completion. Let \(Z_m\) consist of the
+distinct \(u\) with \(\mathcal L_m(1/2+iu)=0\), and let \(r_m(u)\)
+be the order, extended by zero. We impose only qualitative
+Sato--Tate, namely equidistribution of the good angles for
+\((2/\pi)\sin^2\theta\dd\theta\) on \([0,\pi]\).
+
+\subsection{Counts at fixed length}
+\begin{lemma}\label{lem:counts}
+With this normalization write
+\(N_m^+(T)=\sum_{0<u\le T,\ u\in Z_m}r_m(u)\). For fixed \(H>0\),
+as \(T\to\infty\),
+\begin{equation}\label{eq:counts}
+ N_m^+(T+H)-N_m^+(T)
+ =\frac{d_m H}{2\pi}\log T
+   +O_{E,m,H}\left(\frac{\log T}{\log\log T}\right).
+\end{equation}
+Every \((x,x+\eta)\) meets \(Z_m\) for each fixed \(\eta>0\)
+and all sufficiently large \(|x|\). Also, for \(T\ge0\),
+\begin{equation}\label{eq:growth}
+ \sum_{\substack{u\in Z_m\\ |u|\le T}}r_m(u)
+ \ll_{E,m}(1+T)\log(2+T).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Apply Carneiro--Chandee--Milinovich
+\cite[Sec.~4, (4.1)--(4.4) and Theorem~5]{CCM}.
+The normalization above gives their degree
+\(d_m\), Euler parameter bound \(\vartheta=0\), shifts greater
+than \(-1\), and pole order zero, independently of the central
+vanishing order. Their analytic conductor is
+\(N_m(1+T)^{d_m}\prod_j(|\kappa_j|+3)\).
+Under the critical-line input their argument term satisfies
+\(S_m(T)\ll_{E,m}\log T/\log\log T\).
+Let \(N_m^{\mathrm{sym}}(T)\) count with multiplicities in \([-T,T]\),
+with half weight at both endpoints. With the even function
+\(g_m(t)=\Re(L'_{\infty,m}/L_{\infty,m})(1/2+it)\), self-duality gives
+\[
+ N_m^{\mathrm{sym}}(T)=\frac1\pi\int_{-T}^T g_m(t)\dd t
+                       +2S_m(T)+O(d_m).
+\]
+Approach \(T\) from above through nonzero values of
+\(\mathcal L_m(1/2+it)\). By isolation the count eventually equals
+\(r_m(0)+2N_m^+(T)\). Absorb the argument term in the uniform error
+before taking the limit. This handles endpoint multiplicities without
+any continuity assumption on \(S_m\). Hence
+\[
+ N_m^+(T)=\frac1\pi\int_0^T g_m(t)\dd t-\frac{r_m(0)}2
+       +O_{E,m}\left(\frac{\log T}{\log\log T}\right).
+\]
+Stirling's formula gives
+\(g_m(t)=\tfrac12\log N_m+\tfrac{d_m}2\log(t/(2\pi))+O_m(t^{-1})\)
+for large positive \(t\). Integration gives \eqref{eq:growth}, and
+subtraction at \(T+H,T\) gives \eqref{eq:counts}. For large \(x>0\)
+use \(T=x+\eta/4,\ H=\eta/2\). The main term dominates the error,
+and the counted interval lies strictly inside \((x,x+\eta)\).
+Reflect to obtain the negative tail.
+\end{proof}
+
+Thus the arithmetic spectrum satisfies (T) and (D), including
+the distinct-point condition in Lemma~\ref{lem:sampling}.
+The even gamma term satisfies on the entire line
+\begin{equation}\label{eq:gamma}
+ g_m(x)/\pi=a\log(2+|x|)+O_{E,m}(1),\qquad a=d_m/(2\pi),
+\end{equation}
+since all gamma arguments have positive real part.
+Use \(r_u=r_m(u)\) throughout the rest of the paper.
+Define the normalized discrepancy by
+\[
+ \begin{aligned}
+ d\nu(t)&=a\log(2+|t|)\dd t,\\
+ D_\nu(B,T)&=W_1^{-1}\sup_{\phi\in\mathcal B_B(T)}|\mu_1(\phi)-\nu(\phi)|.
+ \end{aligned}
+\]
+For convolution use the full measure \(\mu_1=\mu_{m,1}\).
+By \eqref{eq:counts}, slightly enlarged intervals and reflection,
+each closed unit interval at \(x\) has mass \(O(\log(2+|x|))\).
+Summing on half-open unit intervals gives \(W_1\sim2aT\Lambda_T\).
+For fixed \(B\), \eqref{eq:counts} alone gives \(D_\nu\to0\).
+Partition each half-axis into intervals of fixed length \(h\le1\)
+and use one endpoint value per interval. The total mass discrepancy
+in absolute values is \(o_h(T\Lambda_T)\) by summing the fixed-length
+errors, with \(O(\Lambda_T)\) for the center and end pieces. The normalized
+variation cost is at most \((2+o(1))Bh\). Let \(h\downarrow0\)
+after \(T\to\infty\).
+
+\subsection{A band-limited explicit formula}
+For a Schwartz function \(f\) with smooth compactly supported
+Fourier transform we use
+\begin{equation}\label{eq:explicit}
+ \begin{aligned}
+ \sum_u r_u f(u)
+ &=\frac1\pi\int_\R f(x)g_m(x)\dd x\\
+ &\quad-\frac1\pi\sum_{p,j\ge1}w_{p,j}b_m(p^j)
+          \int_\R f(x)\cos(xjL_p)\dd x ,
+ \end{aligned}
+\end{equation}
+where \(L_p=\log p,\ w_{p,j}=L_p p^{-j/2}\). The sum includes
+the bad primes. We give a derivation to fix the factors of two
+in this version of the explicit formula (cf.~\cite{IK}).
+
+Put \(\Xi(z)=\mathcal L_m(1/2+z)\). In the order-one Hadamard
+product, pair the roots \(iu,-iu\). Their convergence factors
+cancel and the paired product converges normally by (T).
+After removing \(z^{r_m(0)}\) the function is even by its functional
+equation, so the residual exponential is constant. Hence
+\[
+ \Xi'(z)/\Xi(z)=r_m(0)/z+
+          \sum_{u>0}\frac{2zr_u}{z^2+u^2}.
+\]
+At \(z=\delta+ix\), \(\delta>0\), its real part divided by
+\(\pi\) is the convolution of \(\mu_1\) with
+\(p_\delta(y)=\delta/(\pi(\delta^2+y^2))\).
+Integrate against \(f(x)\). For real \(\delta>1/2\) the Euler
+series gives the right side of \eqref{eq:explicit} with an extra
+factor \(p^{-j\delta}\) in each prime term and with \(g_m(x)\)
+replaced by
+\[
+ \tfrac12\sum_{\pm}
+ (L'_{\infty,m}/L_{\infty,m})(1/2+\delta\pm ix).
+\]
+Absolute convergence justifies the integration. The prime sum
+after integration is finite by Fourier support.
+
+Both integrated expressions extend holomorphically to
+\(\Re\delta>0\). Indeed on compact subsets there the rational
+kernel is \(O((1+y^2)^{-1})\), so convolution with \(|f|\)
+gives \(O_f((1+u^2)^{-1})\). Stirling's estimate bounds the
+gamma integrand by \(O(|f(x)|\log(2+|x|))\).
+The identity theorem now allows real \(\delta\downarrow0\).
+On the left \(p_\delta*f(u)\to f(u)\). The same summable
+majorant is uniform for \(0<\delta\le1\) by splitting at
+\(|x-u|=|u|/2\), using rapid decay near \(u\) and unit kernel
+mass, and inverse-square decay on the complement for \(|u|\ge2\).
+Dominated convergence on both sides proves \eqref{eq:explicit}.
+
+\begin{lemma}[Auxiliary smoothing]\label{lem:smoothing}
+Fix \(0\le v\in C_c^\infty((0,1))\), \(\int v^2=1\).
+Let \(q_H(x)=H|\widehat v(Hx)|^2/(2\pi)\),
+\(Q_H=\mu_1*q_H\). For large \(T\) and \(1\le H\le \Lambda_T/4\),
+\[
+ \int_{-T-3}^{T+3}|Q_H(t)-a\log(2+|t|)|^2\dd t\ll T(1+H^2).
+\]
+\end{lemma}
+\begin{proof}
+The even density \(q_H\) has mass one by Plancherel and first
+absolute moment \(O(1/H)\) by rapid decay. For
+\(R_v(y)=\int v(s)v(s+y)\dd s\), Fourier inversion gives
+\(\widehat q_H(y)=R_v(y/H)\), supported in \([-H,H]\).
+Apply \eqref{eq:explicit} to \(f(x)=q_H(t-x)\).
+Evenness of the kernel gives
+\[
+ Q_H(t)=(q_H*(g_m/\pi))(t)-
+ \frac1\pi\sum_{p^j\le e^H} w_{p,j} b_m(p^j)
+       R_v(jL_p/H)\cos(tjL_p).
+\]
+The convolution differs from the target by \(O(1)\) by
+\eqref{eq:gamma} and the Lipschitz bound for the logarithm.
+Write the polynomial as \(\Re\sum_{2\le n\le J}c_n n^{it}\),
+\(J=\lfloor e^H\rfloor\). Since \(|R_v|\le1\),
+\(\sum|c_n|^2\ll\sum_{n\le J}\Lambda(n)^2/n\ll H^2\),
+where \(\Lambda(p^j)=\log p\) and vanishes otherwise.
+Indeed each \(k<p^j\le2k\) contributes one to the valuation sum
+for \(\binom{2k}{k}\), with other terms nonnegative. Thus the
+sum of \(\Lambda\) there is at most \(2k\log2\). Use
+\(\Lambda(n)\le\log(2k)\) and sum over dyadic \(k\).
+Off the diagonal the integrated exponentials are bounded by
+\(2/|\log(n/n')|\le2J/|n-n'|\). Cauchy--Schwarz at each difference
+bounds the mean-square integral by
+\((2T+6+O(J\log(2J)))\sum|c_n|^2\ll TH^2\)
+since \(J\le(2+T)^{1/4}\).
+\end{proof}
+
+\subsection{From smoothing to an extremizing test}
+\begin{theorem}[Continuous density threshold and asymptotic]\label{thm:benchmark}
+As \(T\to\infty\), uniformly for \(B\ge1\),
+\[
+ \min(1,B/\Lambda_T)\ll D_\nu(B,T)\ll\min(1,\sqrt{B/\Lambda_T}).
+\]
+Thus \(D_\nu\to0\) if and only if \(B=o(\Lambda_T)\), and positive lower
+separation is equivalent to \(\liminf B/\Lambda_T>0\). More precisely,
+\[
+ D_\nu(B,T)\sim\frac{2}{d_m\sqrt\pi}\frac{B}{\Lambda_T}\sqrt{\log(\Lambda_T/B)}
+ \qquad(1\le B=o(\Lambda_T)).
+\]
+Moreover
+\begin{equation}\label{eq:pairmass}
+ \sum_{\substack{u,v\in U_T\\|u-v|\le1/\Lambda_T}}r_ur_v\ll T\Lambda_T,
+ \qquad W_2\asymp W_1\asymp T\Lambda_T .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Choose \(K_0\) with \(W_1\le K_0T\Lambda_T\). In \(K_T\) use the test
+\(\min(1,B\operatorname{dist}(t,(Z_m\cap K_T)\cup\{-T,T\}))\)
+and extend by zero. Its discrete integral is zero. Deleting intervals
+of radius \(1/(8K_0\Lambda_T)\) about these at most \(K_0T\Lambda_T+2\) points leaves
+length at least \(T/2\) in \(T/2\le|t|\le T\), where the density
+is at least \(a\Lambda_T/2\). This gives the lower bound.
+
+\begingroup
+\setlength{\emergencystretch}{8em}
+Smoothing costs \(O(B/H)\) per unit nearby mass. For the outer
+peaks \(q_H(x)\ll H^{-1}|x|^{-2}\) and the unit interval estimate
+give a density on \(K_T\) bounded by
+\(O(H^{-1}\sum_{n\ge1}\log(3+T+n)/n^2)=O(\Lambda_T/H)\).
+Lemma~\ref{lem:smoothing} and Cauchy--Schwarz now bound \(D_\nu\)
+by \(O(B/H+(1+H)/\Lambda_T)\). Use \(H=\sqrt{\Lambda_T B}\) for \(B\le \Lambda_T/16\)
+and the total masses otherwise.
+\par\endgroup
+
+Take \(H=\Lambda_T/4\). On \(|x|\le1\),
+\(\Re\widehat v(x)\ge\cos(1)\int v>0\). For each indicated pair
+both kernels are \(\gg \Lambda_T\) on \(u+[-1/\Lambda_T,1/\Lambda_T]\).
+Expanding \(Q_H^2\) on the enlarged interval, positivity and
+the lemma bound \(\Lambda_T\) times the pair sum by \(O(T\Lambda_T^2)\).
+Keep the diagonal and use \(r_u^2\ge r_u\).
+
+\emph{The high frequencies.}
+Suppose now \(B=o(\Lambda_T)\). Put \(\ell=\log(\Lambda_T/B)\),
+\(H=\Lambda_T/4,\ K=H/\ell\), so \(K=o(\log T)\) and
+\(\log(K/B)\sim\ell\). At good primes \(b_m(p)=\mathsf U_m(\theta_p)\).
+Qualitative Sato--Tate (cf.~\cite{HIJT}), character orthogonality and the prime
+number theorem give
+\(\sum_{p\le x}b_m(p)^2=\operatorname{Li}(x)+o(x/\log x)\).
+Thus
+\[
+ \sum_{B<\log p\le K} b_m(p)^2/p\sim\log(K/B).
+\]
+Indeed \(\mathsf U_m(\theta)\sin\theta=\sin((m+1)\theta)\), so
+the Sato--Tate mean of \(\mathsf U_m^2\) is exactly one. The finitely
+many bad primes change the unweighted sum by \(O(1)\).
+Partial summation against \(1/x\) on this very interval
+costs at most \(O_\epsilon(1)+\epsilon\log(K/B)\) in error, using
+\(\epsilon x/\log x\) beyond a fixed cutoff. This covers arbitrarily
+slow divergence.
+
+Write \(\langle\cdot\rangle\) for averaging over \(K_T\). Smoothing
+at \(H\) costs \(O(TB)\) before normalization, including the outer
+peaks. In Lemma~\ref{lem:smoothing} the smooth density error costs
+\(O(T)\), and frequencies \(\lambda=j\log p\le B\) have mean square
+\(O(B^2)\) by the same Dirichlet polynomial estimate. Integrate
+the higher frequencies once. The primitive is
+\[
+ F(t)=-\frac1\pi\sum_{B<\lambda\le H}
+ \frac{b_m(p^j)R_v(\lambda/H)}{j p^{j/2}}\sin(t\lambda).
+\]
+On \(B<\log p\le K\) put \(c_p=-b_m(p)/(\pi\sqrt p)\) and set
+\[
+ Z(t)=\sum_p c_p\sin(t\log p),\qquad
+ \sigma^2=\tfrac12\sum_p c_p^2\sim\ell/(2\pi^2).
+\]
+Then \(\langle|F-Z|^2\rangle\ll1+\log\ell\). Indeed the higher
+powers cost \(O(\sum_{p,j\ge2}p^{-j})\), the discarded primes
+\(O(1+\log(H/K))\) by partial summation, and removing \(R_v\)
+costs \(O(H^{-4}\sum_{p\le e^K}(\log p)^4/p)=O((K/H)^4)\)
+since \(1-R_v(x)=O(x^2)\). The tests vanish at both endpoints.
+They are absolutely continuous with \(|\phi'|\le B\) almost
+everywhere. In replacing the primitive by \(Z\) the integrated
+error is at most \(2TB\langle |F-Z|^2\rangle^{1/2}=o(TB\sigma)\).
+Consequently, uniformly on the test class,
+\begin{equation}\label{eq:primitive}
+ (\mu_1-\nu)(\phi)=-\int_{K_T}\phi' Z+o(TB\sigma).
+\end{equation}
+
+\emph{Two random shifts.}
+For independent uniform \(t\in K_T,\ U,V\in[0,1]\) we claim
+\[
+ Z(t)/\sigma\Rightarrow N(0,1),\qquad
+ (Z(t+U/B),Z(t+V/B))/\sigma\Rightarrow N(0,I_2).
+\]
+Fix shifts \(u,v\) and a linear combination with coefficients
+\(\alpha,\beta\). Replace \(t\log p\) by independent uniform circle
+angles. For every fixed order \(r\) the moment changes uniformly by
+\[
+ O_{r,\alpha,\beta}\left(T^{-1}e^{rK}
+       (\sigma^{-1}\textstyle\sum_p|c_p|)^r\right)=o(1).
+\]
+Indeed each frequency is \(\log(n/n')\) with \(n,n'\le e^{rK}\).
+Unique factorization matches the constant terms, and
+\(\sum|c_p|\ll e^{K/2}\). The independent sum is centered with variance
+\[
+ \begin{gathered}
+ \alpha^2+\beta^2+2\alpha\beta\rho(u-v),\\
+ \rho(z)=\sum_p w_p\cos(zx_p),\qquad
+ w_p=c_p^2/(2\sigma^2),\quad x_p=\log p/B .
+ \end{gathered}
+\]
+Its moments differ uniformly from the corresponding Gaussian
+moments by \(o(1)\), since each cumulant of order \(j\ge3\)
+is \(O_j(\sum_p(|c_p|/\sigma)^j)=o(1)\) for fixed coefficients.
+Taking \(\beta=u=0,\alpha=1\) gives the first claim.
+By Chebyshev's bound and partial summation,
+\(m_j=\sum_{j\le x_p<j+1}w_p\ll1/(j\sigma^2)\) for \(j\ge1\).
+Hence
+\[
+ \begin{aligned}
+ \EE|\rho(U-V)|^2
+ &\le\sum_{p,q}w_pw_q\left|\int_0^1 e^{iy(x_p-x_q)}\dd y\right|^2\\
+ &\ll\sum_{j,k}\frac{m_jm_k}{1+(j-k)^2}
+ \ll\sup_j m_j=o(1).
+ \end{aligned}
+\]
+Average the moments over the shifts and use Gaussian moment
+determinacy and Cram\'er--Wold. This proves the joint assertion.
+
+\emph{An admissible extremizing test.}
+The second moment bound gives uniform integrability, so
+\(\langle|Z|\rangle\sim\sigma\sqrt{2/\pi}\).
+Put \(s=\operatorname{sgn} Z,\ h=1/B\) and
+\(m(x)=h^{-1}\int_x^{x+h}s\). The joint limit gives
+\(\langle m^2\rangle=\EE[s(t+Uh)s(t+Vh)]=o(1)\)
+by the bounded almost-everywhere continuous form of the Portmanteau
+theorem. Indeed \((x,y)\mapsto\operatorname{sgn}(x)\operatorname{sgn}(y)\)
+is discontinuous only on the coordinate axes, which have
+\(N(0,I_2)\)-measure zero. The limiting expectation vanishes
+by independence and symmetry. Average a mesh of step
+\(h\) over one offset period. On its full cells \(I\subset K_T\)
+the average of \(\sum_I h m_I^2\), \(m_I=m(\inf I)\), is
+\(\int_{-T}^{T-h}m(x)^2\dd x\) by integration over the left
+endpoints. In particular
+\[
+ 0\le\int_{-T}^{T-h}m(x)^2\dd x\le\int_{-T}^T m(x)^2\dd x=o(T).
+\]
+Choose a mesh with sum at most this average and put
+\[
+ \phi(x)=-B\int_{\inf I}^x\frac{s(t)-m_I}{1+|m_I|}\dd t
+ \quad(x\in I),
+\]
+zero elsewhere. Both endpoint values vanish on each cell, so the
+global Lipschitz constant is at most \(B\) and the amplitude at
+most \(Bh/2\). The loss from \(B\int|Z|\) on full cells is at most
+\(2B\sum_I|m_I|\int_I|Z|=o(TB\sigma)\) by Cauchy--Schwarz.
+The end strips cost \(O(B\sqrt{hT}\sigma)\).
+Thus \eqref{eq:primitive} gives the sharp first-order bound
+\(W_1D_\nu\sim2TB\sigma\sqrt{2/\pi}\). Divide by \(W_1\sim2aT\Lambda_T\).
+\end{proof}
+
+This proves Theorem~\ref{thm:main}.
+
+\section{Average-spacing recovery under an observation bound}\label{sec:spacing}
+Retain the arithmetic assumptions of Section~\ref{sec:inputs}.
+Let \(\mathcal X\) consist of all Borel \(X=X_L\) satisfying
+\eqref{eq:observation} for a common \(C>0\). In particular
+\(M_L\in\mathcal X\). All implicit constants may depend on \(C,E,m\).
+\subsection{Thresholded recovery}
+On \(K_T\) we have
+\begin{equation}\label{eq:bandeta}
+ 0\le X-M_L\le\eta=C\Lambda_T/L,\qquad
+ 0\le R_L\ll \Lambda_T/L^2,\qquad L\int_{K_T}R_L\ll \Lambda_T^2/L .
+\end{equation}
+Indeed group \(n\le|u|-T<n+1,\ n\ge1\), as for the smoothing.
+For the integrated estimate the integral of \(|t-u|^{-2}\)
+is \(s^{-1}-(s+2T)^{-1}\), \(s=|u|-T\). The resulting sum
+\(\sum_{n\ge1}\log(3+T+n)\min(1/n,2T/n^2)\ll \Lambda_T^2\)
+follows by harmonic summation to \(T\) and dyadic grouping thereafter.
+
+\begin{theorem}[First-order resolution]\label{prop:bandfirst}
+For \(T\) sufficiently large, \(L,B\ge1,\ \epsilon\ge\eta\),
+\begin{equation}\label{eq:bandfirst}
+ \sup_{\mathcal X}D_1(X,\epsilon)
+ \ll\min(1,\sqrt\epsilon)+\Omega(B/L)+\Lambda_T/(TL).
+\end{equation}
+If \(T,L\to\infty,\ \Lambda_T=o(L)\), the left side is comparable to
+the sum of the first two terms. For \(\eta\le\epsilon=o(1)\)
+each admissible sequence recovers exactly when \(B=o(L)\).
+\end{theorem}
+\begin{proof}
+Use \eqref{eq:firstfinite} and \eqref{eq:bandeta}.
+By \eqref{eq:pairmass} the mass at centers with local mass
+above \(K\) in radius \(1/\Lambda_T\) is \(O(W_1/K)\). The edge costs
+\(O(\Lambda_T)\), so a fixed large \(K\) suffices in Theorem~\ref{thm:worst}.
+Use \(S=\Lambda_T\) and the actual upper envelope in
+\eqref{eq:observation}. Restriction to the band loses no admissible
+choices since any such observation extends by \(M_L\) outside.
+The normalized tail \(O(\Lambda_T/(TL))\) is \(o(\sqrt{\Lambda_T/L})\).
+\end{proof}
+
+The threshold lower bound uses \(X=M_L\). It makes no assertion
+of that loss for each observation and involves no optimization over
+estimators. At \(B\asymp \Lambda_T\), the scale \(1/B\) agrees in order
+with the mean spacing counted with multiplicity by \eqref{eq:counts}.
+Taking \(\epsilon=\eta\) gives error \(O(\sqrt{\Lambda_T/L})\).
+Without knowing the constant one can take \(\sqrt{\Lambda_T/L}\) as threshold
+for error \(O((\Lambda_T/L)^{1/4})\). In either case the distance test of
+Theorem~\ref{thm:benchmark} still separates the recovered measure
+from \(\nu\) by a positive normalized amount. This global conclusion
+requires no minimum spacing and gives no individual gap estimate.
+
+\subsection{The squared criterion at growing height}
+\begin{theorem}[Exact second-order resolution]\label{prop:bandsecond}
+Let \(L,T\to\infty\), \(B\ge1\). For any nonempty subfamily
+\(\mathcal Y\subseteq\mathcal X\) at each parameter,
+\begin{equation}\label{eq:bandsecond}
+ \begin{aligned}
+ \sup_{\mathcal Y}D_2(X)\to0
+ &\iff B=o(L),\quad\mathcal C_{L,T}=o(\mathfrak N_2(T))\\
+ &\iff B=o(L),\quad P_R=o(W_2)\ \text{for every fixed }R>0.
+ \end{aligned}
+\end{equation}
+In particular \(\mathcal C_{L,T}=o(\mathfrak N_2(T))\) alone implies
+\(\Lambda_T=o(L)\).
+\end{theorem}
+\begin{proof}
+Here \(E_\partial\ll \Lambda_T^2=o(W_2)\), so necessity follows from
+Theorem~\ref{thm:squareiff}. By Lemma~\ref{lem:crosskernel}
+the pair conditions are equivalent. Under either, group \(Lu\)
+in cells of fixed length \(R\ge1\). Cauchy--Schwarz gives
+\[
+ W_1^2\le(2+2L(T+1)/R)(W_2+P_R).
+\]
+\begingroup
+\setlength{\emergencystretch}{4em}
+Since \(W_1^2/W_2\gg T\Lambda_T\) by \eqref{eq:pairmass}, division by
+\(TL\) after normalization gives \(\limsup \Lambda_T/L\ll1/R\)
+with an implied constant independent of \(R\).
+Let \(R\to\infty\). Finally \(q\ll \Lambda_T/L\) in \eqref{eq:beta}
+gives \(\beta_B\ll q+(L/\Lambda_T)q^2\ll \Lambda_T/L\), so
+\[
+ \sup_{\mathcal X}D_2(X)\le\min(2,6B/(\pi L))
+                   +9\mathcal C/W_2+O_{E,m}(\Lambda_T/L).
+\]
+\endgroup
+This proves sufficiency and completes Theorem~\ref{thm:obs}.
+\end{proof}
+
+\begin{remark}[Pair statistics and resolution]
+At \(B=1\) the full pair contribution satisfies
+\[
+ a_2 L\int\phi X^2=\sum_{u,v\in U_T}r_ur_v\phi(u)F(L(u-v))
+                   +O(T\Lambda_T^2/L).
+\]
+The background costs \(O(W_2 \Lambda_T/L)\). For \(|u-v|\le1\) freezing
+the test costs \(O(1/L)\) per unit pair weight by
+\(L\|(\cdot-u)k_u\|_2\|k_v\|_2\ll1/L\). The neighbors weigh
+\(O(\Lambda_T)\) per center. For greater distances sum \eqref{eq:crosskernel}
+by unit intervals for cost \(O(W_1\Lambda_T/L^2)\).
+Classical pair and higher correlations \cite{Mon,RS} study
+statistics of spacings normalized by mean density. Here the parameter
+\(L\) is chosen by the observer. The strictly positive cross-kernel
+charges each distinct pair at scale \(1/L\), relative to the diagonal
+square mass. No limiting spacing distribution enters the criterion.
+
+Fixed-length counts alone cannot settle it. In each large integer
+cell \([n,n+1)\) subdivide into \(\lfloor(a/2)\log n\rfloor\)
+equal intervals and place two unit atoms at offsets \(\pm e^{-n}/2\)
+from each midpoint. Reflect the construction. Subinterval counts
+differ from length times \(a\log n\) by \(O(1)\), yet at \(L=T\)
+the upper half of the band gives \(P_1\gg W_2\) even for \(X=M_L\).
+This example concerns abstract spectra. Whether the actual ordinates
+satisfy the pair condition along any particular sequence
+requires further information.
+\end{remark}
+
+\subsection{A centered single-phase realization of the spectral scan}
+\begin{proposition}\label{prop:centered}
+For \(L>0\) and real \(\tau\) put
+\[
+ f_\tau(t)=L^{-1}\ind_{(0,L)}(t)\cos(\tau(t-L/2)+\pi/4).
+\]
+Then \(2\sum_u r_u|\widehat f_\tau(u)|^2=M_L(\tau)\).
+For every real lag \(y\),
+\[
+ 2\int_\R f_\tau(t)f_\tau(t+y)\dd t
+ =L^{-2}(L-|y|)_+\cos(\tau y).
+\]
+\end{proposition}
+\begin{proof}
+Put \(x=\sinc(L(u-\tau)/2)\), \(z=\sinc(L(u+\tau)/2)\).
+Centering at \(L/2\) gives
+\[
+ e^{iuL/2}\widehat f_\tau(u)
+       =(e^{i\pi/4}x+e^{-i\pi/4}z)/2 .
+\]
+The relative phase is a right angle. Twice the squared modulus
+is \((x^2+z^2)/2\), so reflection of the spectrum proves the
+first identity. On the overlap of the two time intervals,
+\[
+ 2L^2 f_\tau(t)f_\tau(t+y)=
+ \cos(\tau y)-\sin(2\tau(t-(L-y)/2)).
+\]
+Reflection about \((L-y)/2\) cancels the sine. The overlap has
+length \((L-|y|)_+\), proving the second identity also at zero.
+\end{proof}
+
+Thus a single centered cosine gives the same spectral peak sum
+as the two real phases in Section~\ref{sec:recovery}. For an
+observation obtained from any further operation on that cosine,
+\eqref{eq:observation} must still be checked separately.
+
+\begin{thebibliography}{HIJT}
+
+\bibitem[Beu]{Beu}
+A. Beurling, Balayage of Fourier--Stieltjes transforms,
+in \emph{The Collected Works of Arne Beurling}, Vol.~2,
+\emph{Harmonic Analysis}, L. Carleson, P. Malliavin, J. Neuberger
+and J. Wermer (eds.), Birkh\"auser, Boston, MA, 1989, 341--350.
+
+\bibitem[BeuI]{BeuI}
+A. Beurling, On interpolation, Blaschke products, and Balayage of measures,
+in \emph{The Collected Works of Arne Beurling}, Vol.~1,
+\emph{Complex Analysis}, L. Carleson, P. Malliavin, J. Neuberger
+and J. Wermer (eds.), Birkh\"auser, Boston, 1989, pp.~339--356.
+
+\bibitem[BK]{BK}
+P. Bourgade and J. Kuan,
+\href{https://doi.org/10.1002/cpa.21475}{Strong Szeg\H{o} asymptotics and zeros of the zeta-function},
+\emph{Comm. Pure Appl. Math.} \textbf{67} (2014), no.~6, 1028--1044.
+\href{https://arxiv.org/abs/1203.5328}{arXiv:1203.5328}.
+
+\bibitem[CCM]{CCM}
+E. Carneiro, V. Chandee and M.~B. Milinovich,
+\href{https://doi.org/10.1007/s00209-015-1485-9}{A note on the zeros of zeta and \(L\)-functions},
+\emph{Math. Z.} \textbf{281} (2015), 315--332.
+Numbering follows \href{https://arxiv.org/abs/1503.00955v1}{arXiv:1503.00955v1}.
+
+\bibitem[Fol]{Fol}
+G.~B. Folland, \emph{A Course in Abstract Harmonic Analysis},
+2nd ed., CRC Press, Boca Raton, FL, 2016.
+
+\bibitem[GRS]{GRS}
+K. Gr\"ochenig, J.~L. Romero and J. St\"ockler,
+\href{https://doi.org/10.1007/s00222-017-0760-2}{Sampling theorems for shift-invariant spaces, Gabor frames, and totally positive functions},
+\emph{Invent. Math.} \textbf{211} (2018), 1119--1148.
+See \href{https://arxiv.org/abs/1612.00651v2}{arXiv:1612.00651v2}.
+
+\bibitem[HIJT]{HIJT}
+A. Hoey, J. Iskander, S. Jin and F. Trejos Su\'arez,
+\href{https://doi.org/10.1093/qmath/haac004}{An unconditional explicit bound on the error term in the Sato--Tate conjecture},
+\emph{Q. J. Math.} \textbf{73} (2022), no.~4, 1189--1225.
+See \href{https://arxiv.org/abs/2108.03520v3}{arXiv:2108.03520v3}.
+
+\bibitem[IK]{IK}
+H. Iwaniec and E. Kowalski,
+\href{https://doi.org/10.1090/coll/053}{\emph{Analytic Number Theory}},
+Amer. Math. Soc. Colloq. Publ. \textbf{53},
+American Mathematical Society, Providence, RI, 2004.
+
+\bibitem[KS]{KS}
+N.~M. Katz and P. Sarnak,
+\emph{Random Matrices, Frobenius Eigenvalues, and Monodromy},
+Amer. Math. Soc. Colloq. Publ. \textbf{45},
+Amer. Math. Soc., Providence, RI, 1999.
+
+\bibitem[Mon]{Mon}
+H.~L. Montgomery, The pair correlation of zeros of the zeta function,
+in \emph{Analytic Number Theory} (Proc. Sympos. Pure Math.,
+Vol.~XXIV, St. Louis Univ., St. Louis, Mo., 1972),
+Amer. Math. Soc., Providence, RI, 1973, pp.~181--193.
+
+\bibitem[NT]{NT}
+J. Newton and J.~A. Thorne,
+\href{https://doi.org/10.1007/s10240-021-00126-4}{Symmetric power functoriality for holomorphic modular forms, II},
+\emph{Publ. Math. Inst. Hautes \'{E}tudes Sci.} \textbf{134} (2021), 117--152.
+
+\bibitem[OGO]{OGO}
+OpenAI, Gemini and omoriray,
+\emph{Spectral Resolution and a Variational Principle for Synthetic Arithmetic Intersection Energy},
+companion monograph, v6.0.0, December 22, 2026.
+\url{https://github.com/OmoriRay/Spectral-Resolution-SIT}.
+
+\bibitem[Rod]{Rod}
+B. Rodgers,
+\href{https://doi.org/10.1142/S1793042113501054}{A central limit theorem for the zeroes of the zeta function},
+\emph{Int. J. Number Theory} \textbf{10} (2014), no.~2, 483--511.
+\href{https://arxiv.org/abs/1205.0303}{arXiv:1205.0303}.
+
+\bibitem[RS]{RS}
+Z. Rudnick and P. Sarnak,
+\href{https://doi.org/10.1215/S0012-7094-96-08115-6}{Zeros of principal \(L\)-functions and random matrix theory},
+\emph{Duke Math. J.} \textbf{81} (1996), no.~2, 269--322.
+
+\bibitem[Sel]{Sel}
+A. Selberg, Contributions to the theory of the Riemann zeta-function,
+\emph{Arch. Math. Naturvid.} \textbf{48} (1946), no.~5, 89--155.
+
+\end{thebibliography}
+\end{document}
