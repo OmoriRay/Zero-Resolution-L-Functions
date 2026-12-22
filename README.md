@@ -1,11 +1,12 @@
 # Exact Bounded-Lipschitz Discrepancy and Spectral Resolution for Symmetric Power L-Function Zeros
 
 [![Preprint source](https://img.shields.io/badge/source-v1.0.0-blue)](paper/main.tex)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25526439.svg)](https://doi.org/10.5281/zenodo.25526439)
 [![Companion Monograph](https://img.shields.io/badge/companion-Spectral--Resolution--SIT-informational)](https://github.com/OmoriRay/Spectral-Resolution-SIT)
 
 > **Reading Guide (Companion Papers):**
-> - **This Repository (29 pages, zero SIT dependency):** Standalone harmonic-analysis and classical analytic number theory paper (assuming only GRH for $\mathrm{Sym}^m E$ and qualitative Sato-Tate for the arithmetic discrepancy, plus an explicit observation bound for arithmetic scan recovery). Download the compiled 29-page PDF from the [v1.0.0 Release](https://github.com/OmoriRay/Zero-Resolution-L-Functions/releases/tag/v1.0.0).
-> - **Full SIT Companion Monograph & Lean 4 Verification:** For the Synthetic Intersection Theory (SIT) verification of the observation bound, deeper arithmetic-bundle energy theory, and the **27 Mathlib4 real-analysis lemmas** (out of 83 audited Lean 4 theorems) supporting the cross-kernel, threshold, pair-tail, and phase identities, see **[OmoriRay/Spectral-Resolution-SIT](https://github.com/OmoriRay/Spectral-Resolution-SIT)**.
+> - **This Repository (29 pages, zero SIT dependency):** Standalone harmonic-analysis and classical analytic number theory paper (assuming only GRH for $\mathrm{Sym}^m E$ and qualitative Sato-Tate for the arithmetic discrepancy, plus an explicit observation bound for arithmetic scan recovery). Download the compiled 29-page PDF from the [v1.0.1 Release](https://github.com/OmoriRay/Zero-Resolution-L-Functions/releases/tag/v1.0.1) ([DOI: 10.5281/zenodo.25526439](https://doi.org/10.5281/zenodo.25526439)).
+> - **Full SIT Companion Monograph & Lean 4 Verification:** For the Synthetic Intersection Theory (SIT) verification of the observation bound, deeper arithmetic-bundle energy theory, and the **27 Mathlib4 real-analysis lemmas** (out of 83 audited Lean 4 theorems) supporting the cross-kernel, threshold, pair-tail, and phase identities, see **[OmoriRay/Spectral-Resolution-SIT](https://github.com/OmoriRay/Spectral-Resolution-SIT)** ([DOI: 10.5281/zenodo.25526028](https://doi.org/10.5281/zenodo.25526028)).
 
 Version 1.0.0, December 22, 2026
 

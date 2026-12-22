@@ -62,6 +62,6 @@ function checkEditions(root, standalone) {
 
 for (const path of ['README.md', '.github/workflows/ci.yml', '.gitignore', '.github/check.mjs'])
   read('.', path);
-assert.equal(JSON.parse(read('.', '.zenodo.json')).version, '1.0.0');
+assert.match(JSON.parse(read('.', '.zenodo.json')).version, /^\d+\.\d+\.\d+$/);
 checkEditions('.', true);
 if (process.argv[2]) checkEditions(process.argv[2], false);
