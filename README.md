@@ -1,5 +1,7 @@
 # Exact Bounded-Lipschitz Discrepancy and Spectral Resolution for Symmetric Power L-Function Zeros
 
+[Read the v1.1.0 preprint (PDF)](paper/paper.pdf)
+
 [![Preprint source](https://img.shields.io/badge/source-v1.1.0-blue)](paper/main.tex)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25526439.svg)](https://doi.org/10.5281/zenodo.25526439)
 [![Companion Monograph](https://img.shields.io/badge/companion-Spectral--Resolution--SIT-informational)](https://github.com/OmoriRay/Spectral-Resolution-SIT)
