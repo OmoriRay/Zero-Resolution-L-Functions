@@ -2,8 +2,8 @@
   "title": "Exact Bounded-Lipschitz Discrepancy and Spectral Resolution for Symmetric Power L-Function Zeros",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.1.0",
-  "publication_date": "2026-12-22",
+  "version": "1.2.0",
+  "publication_date": "2026-12-31",
   "creators": [
     {
       "name": "OpenAI"
@@ -15,7 +15,7 @@
       "name": "omoriray"
     }
   ],
-  "description": "Under GRH for a fixed symmetric power L-function of a non-CM elliptic curve over the rationals, we compute the exact bounded-Lipschitz discrepancy of its zeros from mean density. Under a one-sided observation bound, we determine exactly when the worst-case thresholded scan error is of smaller order than this discrepancy. We also prove abstract sampling and recovery estimates.",
+  "description": "Under GRH for a fixed symmetric power L-function of a non-CM elliptic curve over the rationals, we compute the exact bounded-Lipschitz discrepancy of its zeros from mean density. Under a one-sided observation bound we characterize when the worst-case thresholded scan error is of smaller order than this discrepancy. Filtering the whole scan before thresholding gives a sharper first-order recovery estimate with matching bounds for this estimator. We also prove abstract sampling and recovery estimates.",
   "keywords": [
     "symmetric power L-functions",
     "bounded-Lipschitz discrepancy",

@@ -27,24 +27,28 @@
 \setlength{\textwidth}{5.65in}
 \setlength{\textheight}{8.5in}
 \calclayout
+\raggedbottom
 \setcounter{tocdepth}{1}
 \title[Discrepancy and spectral resolution]{Exact Bounded-Lipschitz Discrepancy
 and Spectral Resolution for Symmetric Power \(L\)-Function Zeros}
 \author{OpenAI}
 \author{Gemini}
 \author{omoriray}
-\date{December 22, 2026 (v1.1.0)}
+\date{December 31, 2026 (v1.2.0)}
 \subjclass[2020]{Primary 11M41; Secondary 42A65, 11G05}
-\keywords{Symmetric powers, zero statistics, bounded-Lipschitz discrepancy, sampling}
+\keywords{Symmetric powers, zero statistics, spectral resolution, sampling}
 \begin{document}
 \begin{abstract}
 For a non-CM elliptic curve over \(\Q\), assume the generalized
 Riemann hypothesis for a fixed symmetric power \(L\)-function.
 We determine the bounded-Lipschitz discrepancy of its zeros from
 their mean density and construct an asymptotically optimal test
-from a prime sum. Under a one-sided observation bound we find
-exactly when the worst-case scan error is of smaller order than
-this discrepancy. For general spectra we characterize recovery
+from a prime sum. Under a one-sided observation bound we determine
+when the worst-case error of a thresholded scan is of smaller
+order than the discrepancy. Filtering the whole scan before thresholding
+reduces the first-order error at fixed Lipschitz radius from order
+\(\sqrt\eta\) to order \(\eta\log(1/\eta)\), where
+\(\eta=\log(2+T)/L\) tends to zero. For general spectra we characterize recovery
 of squared multiplicities by local pair counts and a background term.
 \end{abstract}
 \maketitle
@@ -80,8 +84,9 @@ For general \(B\ge1\), convergence to zero holds exactly when
 
 \begingroup
 \setlength{\emergencystretch}{4em}
-For any locally finite spectrum with
-\(\sum r_u/(1+u^2)<\infty\), let \(M_L(t)=\sum_u r_u\sinc^2(L(t-u)/2)\),
+For a locally finite spectrum satisfying
+\(\sum r_u/(1+u^2)<\infty\), define the scan
+\(M_L(t)=\sum_u r_u\sinc^2(L(t-u)/2)\),
 where \(\sinc x=\sin(x)/x\) by continuous extension.
 Write \(N_L\) for the sum over \(U_T\) and \(R_L=M_L-N_L\).
 In the abstract setting the weights are positive real numbers.
@@ -153,6 +158,44 @@ For \(B=1\) the condition is
 \(L\log\log T/(\log T)^3\to\infty\).
 \end{corollary}
 
+Corollary~\ref{cor:bridge} concerns the specified estimator.
+The same observations permit a shorter length if we first replace
+the slowly decaying peaks by a more concentrated kernel.
+Put \(\eta=\Lambda_T/L\) and \(n=\lceil\log(1/\eta)\rceil\) for
+\(0<\eta<1\). Define
+\begin{equation}\label{eq:filter}
+ \begin{gathered}
+ p_n(x)=c_n\sinc^4(x/16)\sinc^{2n}(x/(8n)),\quad
+ \int_\R p_n=2\pi,\\
+ \widehat h_n(\xi)=
+ \begin{cases}
+ \widehat p_n(\xi)/(2\pi(1-|\xi|)),&|\xi|\le1/2,\\
+ 0,&|\xi|>1/2,
+ \end{cases}
+ \qquad Y(t)=\int_\R h_n(x) X(t-x/L)\dd x .
+ \end{gathered}
+\end{equation}
+For a fixed threshold factor \(A\) write
+\[
+ \widetilde D_1(X)=
+ \frac{\|a_1L(Y-A\eta)_+\,dt-\mu_1\|_{B,T}}{W_1}.
+\]
+\begin{theorem}[Filtered first-order recovery]\label{thm:filtered}
+In the setting of Theorem~\ref{thm:obs} with \(\Lambda_T=o(L)\),
+take \(A\) sufficiently large in terms of \(C\). Uniformly for
+\(X\in\mathcal X\) and \(B\ge1\),
+\[
+ \widetilde D_1(X)\asymp
+ \min(1,B/L)+\eta\log(1/\eta).
+\]
+The constants may depend on \(A,C,E,m\).
+\end{theorem}
+This is an order estimate for this filter and threshold only.
+It uses the whole real line in \eqref{eq:observation} and concerns
+only the counting measure. For \(B=1\), already
+\(L=\Lambda_T^2\log\Lambda_T\) gives error \(o(D_\nu)\)
+(Section~\ref{sec:filtered}).
+
 \subsection*{Comparison with mesoscopic zero statistics and pair correlation}
 Selberg's work on fluctuations of the zeta function \cite{Sel}
 provides a classical starting point. In the mesoscopic central limit
@@ -183,6 +226,16 @@ mass, counting a multiple zero as one center. Positivity of the
 overlap of two peaks makes this a necessary condition even for a
 single observation. We assume no limiting law of spacings.
 
+Related recovery problems use different observations.
+Cand\`es and Fernandez-Granda \cite[Theorem~1.2]{CFG} estimate
+smoothed error for separated sources from noisy low frequencies.
+Eftekhari et al.\ \cite[Theorem~4]{ET} give generalized Wasserstein
+stability for sampled Gaussian translates. Products of sinc powers
+also occur in the filters of Chen and Price \cite{CP} for estimating
+a cluster frequency. Here division inside the triangular passband
+allows a direct positive peak approximation under a pointwise scan
+bound, without separating the zeros.
+
 At \(B\asymp\Lambda_T\) the continuous approximation already has
 positive error, whereas the thresholded scan still succeeds if
 \(\Lambda_T=o(L)\). Section~\ref{sec:recovery} proves the abstract
@@ -209,8 +262,8 @@ calculation in which the height and two offsets are sampled uniformly.
 The finite quadrature in Section~\ref{sec:recovery} illustrates the
 normalizations. No numerical extrapolation is used in the proofs.
 \subsection*{AI Declaration}
-The human project lead selected the spectral minimization and
-recovery questions and directed the project. In the source project,
+The human project lead chose the questions on spectral minimization
+and recovery and directed the project. In the source project,
 OpenAI's \texttt{gpt-6.3-astra} via Codex CLI contributed to
 formulating results, deriving proofs, drafting the manuscript,
 internal adversarial review and Lean formalization. Google Gemini
@@ -253,7 +306,7 @@ Symbol & Meaning\\ \hline
 \(\omega_\square,k_L\) & Rectangular window and its squared sinc kernel\\
 \(M_L,N_L,R_L\) & Full scan, nearby peaks and remaining tail\\
 \(X_L,\Delta_L,\epsilon\) & Observation, excess over the scan and threshold\\
-\(\mathcal X,\eta\) & Scans satisfying \eqref{eq:observation} and band error bound \(C\Lambda_T/L\)\\
+\(\mathcal X,\eta\) & Scans in \eqref{eq:observation} and noise scale \(\Lambda_T/L\)\\
 \(a_j,D_j\) & Normalizing factor and recovery error for \(j=1,2\)\\
 \(b,\Omega(b),\chi_B\) & Ratio \(B/L\), spatial error scale and test envelope\\
 \(F,w\) & Normalized cross-kernel and its comparison weight\\
@@ -1010,7 +1063,38 @@ normalized Frobenius trace. Then
  b_m(p^j)=\mathsf U_m(j\theta_p),\qquad
  \mathsf U_m(\theta)=\sum_{k=0}^m e^{i(m-2k)\theta}.
 \]
-We assume GRH for this completion. Let \(Z_m\) consist of the
+Our critical-line hypothesis is GRH for this completion alone.
+We record how the written preprints \cite{OS,OD} enter if their
+statements are accepted. In \cite[Definition~1.2 and Theorem~1.3]{OS}
+the arithmetic variable is \(s+m/2\) for our unitary \(s\).
+Thus the asserted line \(\Re(s+m/2)=(m+1)/2\) gives \(\Re s=1/2\),
+and the pole exception is excluded by the non-CM assumption.
+
+More explicitly, scale geometric Frobenius by \(p^{-1/2}\) before
+taking the symmetric power \((\rho_m,D_m)\) on \(V_m\) of dimension
+\(m+1\). At every finite place, including bad places, take
+\(W_p=(\ker D_m)^{I_p}\) only after forming this power. The inverse
+local factor and conductor exponent are
+\[
+ \det(1-p^{-s}\rho_m(\mathrm{Fr}_p)\mid W_p),\qquad
+ a(\rho_m)+\dim V_m^{I_p}-\dim W_p ,
+\]
+where \(a\) is the Artin conductor exponent. The unramified scaling
+preserves inertia and the monodromy kernel, hence the conductor.
+This gives precisely the local bounds above, with a ramified quadratic
+character in the potentially multiplicative case killing the line
+for odd \(m\) and surviving as the trivial character for even \(m\).
+The factor \(N_m^{s/2}\), paired real shifts and even middle shift
+agree term by term with \cite{OS}.
+
+The auxiliary-field input cited there for interpolation and for the
+scalar prime sum over \(\Q\) is \cite[Theorem~1.1]{OD}, on open-strip
+zeros of Dedekind zeta functions of all number fields. We use no
+separate such input and infer no assertion about twisted symmetric
+powers. The argument remains conditional on the stated GRH
+independently of the status of those written proofs.
+
+Let \(Z_m\) consist of the
 distinct \(u\) with \(\mathcal L_m(1/2+iu)=0\), and let \(r_m(u)\)
 be the order, extended by zero. For our non-CM curve the
 Sato--Tate theorem \cite[Corollary~8.9]{BLGHT} gives unconditional
@@ -1214,7 +1298,7 @@ is at least \(a\Lambda_T/2\). This gives the lower bound.
 
 \begingroup
 \setlength{\emergencystretch}{8em}
-Smoothing costs \(O(B/H)\) per unit nearby mass. For the outer
+The smoothing error per unit of nearby mass is \(O(B/H)\). For the outer
 peaks \(q_H(x)\ll H^{-1}|x|^{-2}\) and the unit interval estimate
 give a density on \(K_T\) bounded by
 \(O(H^{-1}\sum_{n\ge1}\log(3+T+n)/n^2)=O(\Lambda_T/H)\).
@@ -1361,7 +1445,7 @@ Let \(\mathcal X\) consist of all Borel \(X=X_L\) satisfying
 \subsection{Thresholded recovery}
 On \(K_T\) we have
 \begin{equation}\label{eq:bandeta}
- 0\le X-M_L\le\eta=C\Lambda_T/L,\qquad
+ 0\le X-M_L\le C\eta,\qquad \eta=\Lambda_T/L,\qquad
  0\le R_L\ll \Lambda_T/L^2,\qquad L\int_{K_T}R_L\ll \Lambda_T^2/L .
 \end{equation}
 Indeed group \(n\le|u|-T<n+1,\ n\ge1\), as for the smoothing.
@@ -1371,13 +1455,13 @@ is \(s^{-1}-(s+2T)^{-1}\), \(s=|u|-T\). The resulting sum
 follows by harmonic summation to \(T\) and dyadic grouping thereafter.
 
 \begin{theorem}[First-order resolution]\label{prop:bandfirst}
-For \(T\) sufficiently large, \(L,B\ge1,\ \epsilon\ge\eta\),
+For \(T\) sufficiently large, \(L,B\ge1,\ \epsilon\ge C\eta\),
 \begin{equation}\label{eq:bandfirst}
  \sup_{\mathcal X}D_1(X,\epsilon)
  \ll\min(1,\sqrt\epsilon)+\Omega(B/L)+\Lambda_T/(TL).
 \end{equation}
 If \(T,L\to\infty,\ \Lambda_T=o(L)\), the left side is comparable to
-the sum of the first two terms. For \(\eta\le\epsilon=o(1)\)
+the sum of the first two terms. For \(C\eta\le\epsilon=o(1)\)
 each admissible sequence recovers exactly when \(B=o(L)\).
 \end{theorem}
 \begin{proof}
@@ -1395,7 +1479,7 @@ The threshold lower bound uses \(X=M_L\). It makes no assertion
 of that loss for each observation and involves no optimization over
 estimators. At \(B\asymp \Lambda_T\), the scale \(1/B\) agrees in order
 with the mean spacing counted with multiplicity by \eqref{eq:counts}.
-Taking \(\epsilon=\eta\) gives error \(O(\sqrt{\Lambda_T/L})\).
+Taking \(\epsilon=C\eta\) gives error \(O(\sqrt{\Lambda_T/L})\).
 Without knowing the constant one can take \(\sqrt{\Lambda_T/L}\) as threshold
 for error \(O((\Lambda_T/L)^{1/4})\). In either case the distance test of
 Theorem~\ref{thm:benchmark} still separates the recovered measure
@@ -1445,6 +1529,117 @@ uniformly over \(X\in\mathcal X\),
  \sim D_\nu(B,T).
 \]
 
+\subsection{Filtering the whole scan}\label{sec:filtered}
+\begin{proof}[Proof of Theorem~\ref{thm:filtered}]
+Write \(k(x)=\sinc^2(x/2)\). We first show, uniformly for integers
+\(n\ge1\), that
+\begin{equation}\label{eq:filterbounds}
+ c_n\asymp1,\qquad p_n(x)\ll(1+|x|)^{-4},\qquad
+ |h_n(x)|\ll(1+x^2)^{-1},\qquad h_n*k=p_n .
+\end{equation}
+Before normalization the product is bounded by the fourth power
+alone and bounded below on \([-1,1]\) by an absolute positive
+constant, since \(\sinc z\ge1-z^2/6\) there and
+\((1-1/(384n^2))^{2n}\ge1-1/(192n)\).
+This proves the first two bounds. The Fourier support radius is at
+most \(4/16+2n/(8n)=1/2\) by convolution of interval densities.
+The first two absolute moments and mass are bounded uniformly,
+so \(\widehat p_n\) has uniformly bounded continuous derivatives
+through order two. Its value and first derivative vanish at both
+endpoints. Division in \eqref{eq:filter} therefore gives a continuous,
+real even multiplier with uniformly bounded derivatives of orders
+one and two on each open half, with only a bounded first derivative
+jump at zero. Fourier inversion and two integrations by parts on the
+halves (including this jump) give the third bound. Finally
+\(\widehat k(\xi)=2\pi(1-|\xi|)_+\), proving the convolution identity
+and \(\int h_n=1\).
+
+By the unit interval bound following \eqref{eq:gamma}, summing the
+decay of \(k\) in unit shells gives \(M_L(t)\ll\log(2+|t|)\) for
+\(L\ge1\). Thus \eqref{eq:filter} converges absolutely and Fubini
+applies even to the full sum against \(|h_n|\). Put
+\[
+ F_n(t)=\sum_u r_u p_n(L(t-u)).
+\]
+The convolution identity gives this sum from \(M_L\). Although
+\(h_n\) can change sign, on \(K_T\) we have
+\[
+ |Y(t)-F_n(t)|\le \frac C L\int_\R |h_n(x)|
+       (\Lambda_T+\log(1+|x|))\dd x\le C_0\eta
+\]
+with \(C_0\) depending only on \(C\). Fix \(A>C_0\), write
+\(Z=(Y-A\eta)_+\) and \(\delta_\pm=(A\pm C_0)\eta\). Then
+\begin{equation}\label{eq:filtersandwich}
+ \min(F_n,\delta_-)\le F_n-Z\le\min(F_n,\delta_+)
+ \qquad\text{on }K_T .
+\end{equation}
+
+The centers outside \(U_T\) contribute at most
+\[
+ L\int_{K_T}\sum_{u\notin U_T}r_up_n(L(t-u))\dd t
+ \ll L^{-3}\sum_{j\ge1}j^{-3}\log(3+T+j)\ll L^{-3}\Lambda_T
+\]
+by grouping \(j\le |u|-T<j+1\). For centers inside \(U_T\)
+integrate the test on the whole line, including its zero values
+outside \(K_T\). The variation is at most \(\min(2,B|x|/L)\)
+at displacement \(x/L\), including across either endpoint. Hence
+\begin{equation}\label{eq:filterbias}
+ \frac{\|a_1LF_n\,dt-\mu_1\|_{B,T}}{W_1}
+ \ll \min(1,B/L)+1/(TL^3)
+\end{equation}
+by the first moment, the mass \(2\pi\) and \eqref{eq:pairmass}.
+For the upper threshold loss use subadditivity of the minimum and
+\(r_u\ge1\). Per unit weight inside \(U_T\) the scaled cost is at most
+\[
+ \int_\R\min(p_n(x),\delta_+)\dd x
+ \le 32n\delta_++\int_{|x|>16n}p_n(x)\dd x
+ \ll n\eta+4^{-n}.
+\]
+Indeed the last sinc has modulus at most \(1/2\) there and the
+fourth power is integrable. The exterior cost was already bounded.
+Since \(4^{-n}\le\eta\) and \(n\sim\log(1/\eta)\), this proves the
+upper bound.
+
+For sharpness use \(G_1\) from Theorem~\ref{thm:worst} with
+\(S=\Lambda_T\) and fixed \(K\) as in the proof of
+Theorem~\ref{prop:bandfirst}. It contains at least \(W_1/(2K)\)
+distinct centers. The intervals \(u+[0,n/L]\), \(u\in G_1\),
+are on the plateau of \(\chi\) and overlap at most \(K\) times
+since \(n\eta=o(1)\). On a set of length \(\gg n\) in \([0,n]\)
+we have \(|\sin(x/16)|\ge1/2\) by periodicity. There
+\[
+ p_n(x)\gg n^{-4}(3/4)^{2n}\gg\delta_- ,
+\]
+since \(\sinc(x/(8n))\ge1-1/384\) and \(\eta<e^{1-n}\).
+Thus the left side of \eqref{eq:filtersandwich} gives
+\(a_1L\int\chi(F_n-Z)\gg W_1n\eta\).
+The bias in \eqref{eq:filterbias} for this radius-one test is
+\(O(1/L)=o(n\eta)\) after normalization.
+
+For the spatial lower bound use
+\(\phi(t)=\min(\chi(t),B\operatorname{dist}(t,U_T))\), which
+annihilates \(\mu_1\). For each of the same centers restrict to
+\(1\le x=L(t-u)\le2\) and remove intervals of radius \(1/(4K)\)
+about the scaled neighbors \(L(v-u)\), \(v\in U_T\).
+Only neighbors within \(1/\Lambda_T\) can matter for large \(T\),
+so at least half the length remains. There
+\(\phi(t)\ge\min(1,B/(4KL))\) and
+\(Z(t)\ge p_n(x)-\delta_+\gg1\) by the same small-argument bounds.
+Summing with overlap at most \(K\) gives the other lower bound.
+\end{proof}
+
+For \(1\le B=o(\Lambda_T)\) write \(x=\Lambda_T/B\),
+\(y=L/\Lambda_T\to\infty\). Then \(B/L=1/(xy)\) and
+\[
+ \frac{\widetilde D_1(X)}{D_\nu(B,T)}
+ \asymp\frac{x\log y}{y\sqrt{\log x}} .
+\]
+For \(B=1\) and \(L=\Lambda_T^2\log\Lambda_T\) the error has
+order \(1/\Lambda_T\), smaller than the discrepancy by a factor
+of order \(\sqrt{\log\Lambda_T}\). The ratio in the right-hand
+condition of Corollary~\ref{cor:bridge} tends to zero at this length.
+Neither comparison optimizes over other estimators.
+
 \subsection{The squared criterion at growing height}
 \begin{theorem}[Exact second-order resolution]\label{prop:bandsecond}
 Let \(L,T\to\infty\), \(B\ge1\). For any nonempty subfamily
@@ -1469,8 +1664,8 @@ in cells of fixed length \(R\ge1\). Cauchy--Schwarz gives
 \]
 \begingroup
 \setlength{\emergencystretch}{4em}
-Since \(W_1^2/W_2\gg T\Lambda_T\) by \eqref{eq:pairmass}, division by
-\(TL\) after normalization gives \(\limsup \Lambda_T/L\ll1/R\)
+By \eqref{eq:pairmass} we have \(W_1^2/W_2\gg T\Lambda_T\).
+After normalization, dividing by \(TL\) gives \(\limsup \Lambda_T/L\ll1/R\)
 with an implied constant independent of \(R\).
 Let \(R\to\infty\). Finally \(q\ll \Lambda_T/L\) in \eqref{eq:beta}
 gives \(\beta_B\ll q+(L/\Lambda_T)q^2\ll \Lambda_T/L\), so
@@ -2105,6 +2300,21 @@ E. Carneiro, V. Chandee and M.~B. Milinovich,
 \emph{Math. Z.} \textbf{281} (2015), 315--332.
 Numbering follows \href{https://arxiv.org/abs/1503.00955v1}{arXiv:1503.00955v1}.
 
+\bibitem[CFG]{CFG}
+E.~J. Cand\`es and C. Fernandez-Granda,
+\href{https://arxiv.org/abs/1211.0290}{Super-resolution from noisy data},
+arXiv:1211.0290.
+
+\bibitem[CP]{CP}
+X. Chen and E. Price,
+\href{https://doi.org/10.4230/LIPIcs.ICALP.2019.36}{Estimating the frequency of a clustered signal},
+\emph{ICALP 2019}, LIPIcs \textbf{132} (2019), Art.~36.
+
+\bibitem[ET]{ET}
+A. Eftekhari, J. Tanner, A. Thompson, B. Toader and H. Tyagi,
+\href{https://arxiv.org/abs/1804.01490}{Sparse non-negative super-resolution---simplified and stabilised},
+arXiv:1804.01490v2.
+
 \bibitem[Fol]{Fol}
 G.~B. Folland, \emph{A Course in Abstract Harmonic Analysis},
 2nd ed., CRC Press, Boca Raton, FL, 2016.
@@ -2144,12 +2354,25 @@ J. Newton and J.~A. Thorne,
 \href{https://doi.org/10.1007/s10240-021-00126-4}{Symmetric power functoriality for holomorphic modular forms, II},
 \emph{Publ. Math. Inst. Hautes \'{E}tudes Sci.} \textbf{134} (2021), 117--152.
 
+\bibitem[OD]{OD}
+OpenAI, \emph{The extended Riemann hypothesis for Dedekind zeta functions},
+written preprint, December 11, 2026.
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex\#L97-L100}{Source, lines 97--100}.
+
 \bibitem[OGO]{OGO}
 OpenAI, Gemini and omoriray,
 \emph{Spectral Resolution and a Variational Principle for Synthetic Arithmetic Intersection Energy},
 companion monograph, v6.0.2, December 22, 2026.
 \href{https://doi.org/10.5281/zenodo.25526028}{DOI: 10.5281/zenodo.25526028}.
 \url{https://github.com/OmoriRay/Spectral-Resolution-SIT}.
+
+\bibitem[OS]{OS}
+OpenAI, \emph{The Riemann hypothesis for elliptic curves over \(\Q\)
+and their symmetric powers}, written preprint, December 19, 2026.
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex\#L256-L299}{Completion and theorem},
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex\#L41719-L41752}{unitary factors},
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex\#L1324-L1330}{auxiliary fields} and
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex\#L9361-L9377}{Dedekind zeros}.
 
 \bibitem[Rod]{Rod}
 B. Rodgers,
