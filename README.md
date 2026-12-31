@@ -1,6 +1,6 @@
 # Exact Bounded-Lipschitz Discrepancy and Spectral Resolution for Symmetric Power L-Function Zeros
 
-[Read the v1.2.0 review draft (PDF)](paper/paper.pdf)
+[Read the v1.2.0 preprint (PDF)](paper/paper.pdf)
 
 [![Preprint source](https://img.shields.io/badge/source-v1.2.0-blue)](paper/main.tex)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25526439.svg)](https://doi.org/10.5281/zenodo.25526439)
@@ -10,7 +10,7 @@
 > - The **standalone paper** has no SIT dependency. See the [previous v1.1.0 release](https://github.com/OmoriRay/Zero-Resolution-L-Functions/releases/tag/v1.1.0) for the earlier PDF.
 > - The **[companion monograph](https://github.com/OmoriRay/Spectral-Resolution-SIT)** ([v6.0.2 on Zenodo](https://doi.org/10.5281/zenodo.25526028)) verifies the observation bound within Synthetic Intersection Theory (SIT) under its own hypotheses. It also develops arithmetic-bundle energy theory and reports **27 Mathlib4 real-analysis lemmas** (out of 83 audited Lean 4 theorems) supporting the cross-kernel, threshold, pair-tail, and phase identities.
 
-**Version 1.2.0, December 31, 2026. Independent review pending.**
+**Version 1.2.0, December 31, 2026. Independent AI review passed.**
 The DOI and release link above refer to earlier work.
 
 For a non-CM elliptic curve over the rationals, Theorem 1.1 assumes GRH
@@ -44,16 +44,16 @@ The following links pin the written OpenAI preprints at commit
 normalizations. Independent verification of the upstream proofs is
 pending. The conditional proof using GRH remains available.
 
-- The December 19 [Definition 1.2 and Theorem 1.3](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L256-L299)
+- The December 19 [Definition 1.2 and Theorem 1.3](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L275-L321)
   place the arithmetic line at $(m+1)/2$, hence the unitary line at
-  $1/2$ after subtracting $m/2$. The [unitary definition and non-CM case](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L41719-L41739)
-  and [local bounds](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L41749-L41752)
+  $1/2$ after subtracting $m/2$. The [unitary definition and non-CM case](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L47263-L47285)
+  and [local bounds](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L47299-L47301)
   agree with Section 3 on degree, conductor, bad factors and gamma
   shifts. Only the untwisted symmetric power is used.
-- The December 11 [Theorem 1.1](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex#L97-L100)
+- The December 11 [Theorem 1.1](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex#L104-L107)
   concerns open-strip zeros of Dedekind zeta functions for every number
-  field. The December 19 paper identifies its [auxiliary-field use](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L1324-L1330)
-  and [Dedekind zero input](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L9361-L9377).
+  field. The December 19 paper identifies its [auxiliary-field use](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L1438-L1441)
+  and [Dedekind zero input](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L10226-L10243).
   The present argument needs no separate Dedekind hypothesis.
 
 ## Editions
