@@ -3,7 +3,7 @@
 [Read the v1.2.0 preprint (PDF)](paper/paper.pdf)
 
 [![Preprint source](https://img.shields.io/badge/source-v1.2.0-blue)](paper/main.tex)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25526439.svg)](https://doi.org/10.5281/zenodo.25526439)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25842055.svg)](https://doi.org/10.5281/zenodo.25842055)
 [![Companion Monograph](https://img.shields.io/badge/companion-Spectral--Resolution--SIT-informational)](https://github.com/OmoriRay/Spectral-Resolution-SIT)
 
 > **Reading Guide (Companion Papers):**
@@ -11,7 +11,7 @@
 > - The **[companion monograph](https://github.com/OmoriRay/Spectral-Resolution-SIT)** ([v6.0.2 on Zenodo](https://doi.org/10.5281/zenodo.25526028)) verifies the observation bound within Synthetic Intersection Theory (SIT) under its own hypotheses. It also develops arithmetic-bundle energy theory and reports **27 Mathlib4 real-analysis lemmas** (out of 83 audited Lean 4 theorems) supporting the cross-kernel, threshold, pair-tail, and phase identities.
 
 **Version 1.2.0, December 31, 2026. Independent AI review passed.**
-The DOI and release link above refer to earlier work.
+The DOI identifies the [v1.2.0 release](https://github.com/OmoriRay/Zero-Resolution-L-Functions/releases/tag/v1.2.0).
 
 For a non-CM elliptic curve over the rationals, Theorem 1.1 assumes GRH
 for the chosen symmetric power L-function. Symmetric power automorphy
